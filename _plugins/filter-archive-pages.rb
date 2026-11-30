@@ -13,14 +13,19 @@
 #   2) <meta name="robots" content="noindex, follow"> → 색인 제외.
 #      단 follow라서 크롤러는 링크를 계속 따라가므로 글 발견 경로는 유지된다.
 #
-# 탭 페이지(/tags/, /categories/)와 글·페이지네이션은 건드리지 않는다.
+# 2026-12-01부터 탭 페이지(/tags/ /categories/ /archives/)와 홈 페이지네이션(/pageN/)도 포함.
+# 글·홈(/)·about·privacy는 건드리지 않는다.
 # 사용자가 보는 태그 탐색 동작에는 아무 변화가 없다.
 
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
 def archive_listing?(page)
   url = page.url.to_s
-  return false if url == "/tags/" || url == "/categories/"
+  # 2026-12-01 확장: 애드센스 "가치 낮은 콘텐츠" 거절 + GSC "크롤링됨-색인 안 됨"
+  # 목록에 탭(/tags/ /categories/ /archives/)과 홈 페이지네이션(/page2/…)이
+  # 들어 있어서, 글이 아닌 목록 페이지는 전부 색인에서 뺀다(follow 유지).
+  return true if url.match?(%r{\A/page\d+/?\z})
+  return true if ["/tags/", "/categories/", "/archives/"].include?(url)
 
   url.start_with?("/tags/", "/categories/")
 end

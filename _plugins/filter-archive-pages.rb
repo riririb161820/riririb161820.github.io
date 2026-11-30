@@ -31,8 +31,14 @@ def archive_listing?(page)
 end
 
 # 생성기(jekyll-archives)가 돈 뒤, 렌더 전에 사이트맵 제외 표시를 붙인다.
+# 탭(/archives/ 등)은 site.pages가 아니라 tabs 컬렉션 문서라서 함께 순회한다.
+def listing_candidates(site)
+  tabs = site.collections["tabs"]&.docs || []
+  site.pages + tabs
+end
+
 Jekyll::Hooks.register :site, :pre_render do |site|
-  site.pages.each do |page|
+  listing_candidates(site).each do |page|
     page.data["sitemap"] = false if archive_listing?(page)
   end
 end
@@ -43,7 +49,7 @@ end
 # 주의: 최종 출력은 압축(minify)되어 **`</head>` 종료 태그가 제거된다.**
 # 그래서 종료 태그가 아니라 여는 `<head>` 뒤에 끼워 넣어야 한다.
 Jekyll::Hooks.register :site, :post_render do |site|
-  site.pages.each do |page|
+  listing_candidates(site).each do |page|
     next unless archive_listing?(page)
     next if page.output.nil? || page.output.include?(NOINDEX_META)
 

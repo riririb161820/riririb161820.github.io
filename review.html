@@ -103,11 +103,31 @@ sitemap: false
       75% { transform: translateX(7px); }
     }
     @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+    /* 좁고 낮은 화면(아이폰 듀오 전면 커버 등)에서 스크롤 없이 한 화면에 들어오게 압축한다.
+       입력창 글자는 16px 밑으로 내리지 않는다 — iOS가 자동 확대해 화면이 튄다. */
+    @media (max-height: 700px) {
+      body { padding: 14px 16px; }
+      .card { padding: 22px 20px 18px; border-radius: 16px; }
+      .mark { font-size: 12px; }
+      h1 { font-size: 20px; margin: 9px 0 6px; }
+      .sub { font-size: 13.5px; margin-bottom: 16px; }
+      input, button { padding: 12px 14px; font-size: 16px; }
+      .msg { min-height: 18px; margin-top: 10px; font-size: 13px; }
+      .hint { margin-top: 12px; font-size: 12px; }
+      .escape { margin-top: 14px; padding-top: 12px; gap: 8px; }
+      .escape a { padding: 10px 12px; font-size: 12.5px; border-radius: 10px; }
+      .escape b { font-size: 13.5px; }
+    }
+    @media (max-height: 560px) {
+      .sub { display: none; }           /* 안내 문구는 제목으로 대체된다 */
+      .hint { margin-top: 10px; }
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="mark">riri.devlog</div>
+    <div class="mark">riri.review</div>
     <h1>영상에 나온 <em>키워드</em>를<br>입력해 주세요</h1>
     <p class="sub">영상 마지막 화면의 단어를 그대로 적으면<br>해당 페이지로 이동합니다.</p>
 

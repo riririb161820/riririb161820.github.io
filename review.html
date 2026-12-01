@@ -52,18 +52,35 @@ sitemap: false
     .who span { font: 600 12px/1 ui-monospace, SFMono-Regular, monospace; color: var(--coral); margin-left: 6px; }
     .who + p { margin: 3px 0 0; font-size: 13.5px; color: var(--ink2); }
 
-    /* 진행 중인 기획전 띠 */
-    .promo {
-      display: flex; align-items: center; gap: 9px;
-      padding: 11px 14px; margin-bottom: 18px;
-      background: var(--coral-soft); border: 1px solid #f6d7d4; border-radius: 12px;
-      color: var(--coral-deep); font-size: 14px; font-weight: 700; text-decoration: none;
+    /* 크리에이터샵 — 이 페이지의 주인공. 들어오면 가장 먼저 보이고 가장 크다. */
+    .shop {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid #f3d3d0; border-radius: 16px;
+      padding: 18px 18px 16px; margin-bottom: 26px;
+      box-shadow: 0 1px 0 #eef4f8, 0 10px 24px -18px rgba(227, 93, 85, .55);
     }
-    .promo b { font-weight: 800; }
-    .promo .note { color: #b4655f; font-weight: 600; font-size: 13px; }
-    .promo em { font-style: normal; margin-left: auto; font-size: 15px; }
+    .shop .k { font: 700 11.5px/1 ui-monospace, SFMono-Regular, monospace; color: var(--coral); letter-spacing: .6px; }
+    .shop h1 { margin: 9px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -.5px; }
+    .shop p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink2); }
+    .shop .btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 14px; padding: 14px; border-radius: 11px;
+      background: var(--coral); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -.2px;
+    }
+    .shop .now {
+      display: flex; align-items: center; gap: 7px; margin-top: 10px;
+      font-size: 13px; font-weight: 700; color: var(--coral-deep);
+    }
     .dots { display: flex; gap: 4px; flex: none; }
     .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+
+    /* 카드 아래에서 한 번 더 */
+    .shop-again {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 22px; padding: 13px; border-radius: 11px; text-decoration: none;
+      border: 1.5px solid var(--coral); color: var(--coral-deep);
+      font-size: 15px; font-weight: 800;
+    }
 
     h2 { font-size: 13px; font-weight: 800; color: var(--ink2); letter-spacing: .2px; margin: 0 0 10px; }
 
@@ -123,8 +140,8 @@ sitemap: false
     /* 아주 좁은 화면(320px대)에서는 기획전 띠의 꼬리말을 접고 카드를 한 줄로 */
     @media (max-width: 360px) {
       .grid { grid-template-columns: 1fr; }
-      .promo em { display: none; }
-      .promo { font-size: 13.5px; }
+      .shop h1 { font-size: 19px; }
+      .shop .btn { font-size: 15px; padding: 13px; }
     }
   </style>
 </head>
@@ -139,12 +156,18 @@ sitemap: false
     </div>
   </header>
 
-  <!-- 크리에이터샵 바로가기. 기획전이 곧 샵 메인이라 링크를 하나로 합쳤다.
+  <!-- 크리에이터샵이 이 페이지의 1순위 목적지다. 기획전이 곧 샵 메인이라 링크는 한 곳.
        문구·주소는 tools/review_keyword.py banner 로 바꾼다. -->
   {% if banner %}
-  <a class="promo" href="{{ banner.url }}">
-    <span class="dots"><i style="background:#e35d55"></i><i style="background:#f2c469"></i><i style="background:#79c98f"></i></span>
-    <b>크리에이터샵</b><span class="note">{{ banner.text }}</span><em>→</em>
+  <a class="shop" href="{{ banner.url }}" data-id="shop-main">
+    <div class="k">CREATOR SHOP</div>
+    <h1>사보고 써보고 고른 것들</h1>
+    <p>영상에서 보신 제품, 샵에 모아 뒀어요.</p>
+    <div class="btn">전체 상품 보러 가기 <span>→</span></div>
+    <div class="now">
+      <span class="dots"><i style="background:#e35d55"></i><i style="background:#f2c469"></i><i style="background:#79c98f"></i></span>
+      {{ banner.text }}
+    </div>
   </a>
   {% endif %}
 
@@ -173,6 +196,10 @@ sitemap: false
     </a>
     {% endunless %}{% endfor %}
   </div>
+
+  {% if banner %}
+  <a class="shop-again" href="{{ banner.url }}" data-id="shop-again">크리에이터샵에서 전체 보기 <span>→</span></a>
+  {% endif %}
 
   <nav class="more">
     <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList">블로그 상품 리뷰 전체</a>
@@ -215,8 +242,11 @@ sitemap: false
     document.querySelectorAll("a.item").forEach(function (a) {
       a.addEventListener("click", function () { track("review-card/" + a.dataset.id); });
     });
-    document.querySelectorAll(".promo, .more a").forEach(function (a, i) {
-      a.addEventListener("click", function () { track("review-link/" + (a.className === "promo" ? "promo" : i)); });
+    document.querySelectorAll(".shop, .shop-again").forEach(function (a) {
+      a.addEventListener("click", function () { track("review-shop/" + a.dataset.id); });
+    });
+    document.querySelectorAll(".more a").forEach(function (a, i) {
+      a.addEventListener("click", function () { track("review-link/" + i); });
     });
 
     var form = document.getElementById("f");

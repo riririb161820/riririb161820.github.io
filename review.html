@@ -173,18 +173,18 @@ sitemap: false
 
   {% assign lead = cards | where: "featured", true | first %}
   {% if lead %}
-  <h2>방금 본 영상이 이거였나요?</h2>
+  <h2>방금 본 영상에 나온 모음이에요</h2>
   <a class="item lead" href="{{ lead.url }}" data-id="{{ lead.id }}">
     <img src="/{{ lead.image }}" alt="{{ lead.title }}" width="480" height="480" fetchpriority="high">
     <div class="body">
-      <span class="flag">가장 최근</span>
+      <span class="flag">진행 중</span>
       <div class="t">{{ lead.title }}</div>
-      <div class="d">{{ lead.date }} 후기</div>
+      <div class="d">{{ lead.date }}</div>
     </div>
   </a>
   {% endif %}
 
-  <h2>그 전에 올린 것들</h2>
+  <h2>다른 모음도 있어요</h2>
   <div class="grid">
     {% for c in cards %}{% unless c.featured %}
     <a class="item" href="{{ c.url }}" data-id="{{ c.id }}">
@@ -200,11 +200,6 @@ sitemap: false
   {% if banner %}
   <a class="shop-again" href="{{ banner.url }}" data-id="shop-again">크리에이터샵에서 전체 보기 <span>→</span></a>
   {% endif %}
-
-  <nav class="more">
-    <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList">블로그 상품 리뷰 전체</a>
-    <a href="https://blog.naver.com/riririb">블로그 홈</a>
-  </nav>
 
   <details>
     <summary>영상에서 받은 키워드가 있다면</summary>

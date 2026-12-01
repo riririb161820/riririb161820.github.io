@@ -2,6 +2,52 @@
   "_note": "tools/review_keyword.py가 관리한다. 평문 키워드는 두지 않고 정규화(NFC·공백제거·소문자) 후 SHA-256 해시만 남긴다. 손으로 고치지 말 것.",
   "entries": [
     {
+      "id": "col-christmas",
+      "label": "오늘 밤 주문하면 내일 아침 크리스마스",
+      "url": "https://cshop.naver.com/riririb_shop?c=1021506704690592",
+      "hashes": [],
+      "title": "오늘 밤 주문하면 내일 아침 크리스마스",
+      "image": "assets/img/review/col-christmas.webp",
+      "date": "상품 15개",
+      "featured": true
+    },
+    {
+      "id": "col-winter",
+      "label": "추운 날 밤에 주문해도 내일 아침 오는 겨울가전",
+      "url": "https://cshop.naver.com/riririb_shop?c=1021506605538272",
+      "hashes": [],
+      "title": "추운 날 밤에 주문해도 내일 아침 오는 겨울가전",
+      "image": "assets/img/review/col-winter.webp",
+      "date": "상품 15개"
+    },
+    {
+      "id": "col-food",
+      "label": "내일 아침 오는 식단",
+      "url": "https://cshop.naver.com/riririb_shop?c=1021569015790560",
+      "hashes": [],
+      "title": "내일 아침 오는 식단",
+      "image": "assets/img/review/col-food.webp",
+      "date": "상품 18개"
+    },
+    {
+      "id": "col-reviewed",
+      "label": "리리가 써보고 후기 쓴 템",
+      "url": "https://cshop.naver.com/riririb_shop?c=1021403115244096",
+      "hashes": [],
+      "title": "리리가 써보고 후기 쓴 템",
+      "image": "assets/img/review/col-reviewed.webp",
+      "date": "상품 8개"
+    },
+    {
+      "id": "col-wishlist",
+      "label": "아직 못 써보고 째려보고 있는 못산템",
+      "url": "https://cshop.naver.com/riririb_shop?c=1021403740166656",
+      "hashes": [],
+      "title": "아직 못 써보고 째려보고 있는 못산템",
+      "image": "assets/img/review/col-wishlist.webp",
+      "date": "상품 4개"
+    },
+    {
       "id": "2026-12-shop",
       "label": "크리스마스/트리 → 크리에이터샵",
       "url": "https://cshop.naver.com/riririb_shop?c=1021506704690592",
@@ -9,52 +55,6 @@
         "44edd2070a34cf676b80a070baf3cbae955c660e2adb5c16d55d8150334f0753",
         "40cc471164d95d389885d00760a69691756aacf53d61c243288b68357d796b5b"
       ]
-    },
-    {
-      "id": "zaeda-body-x8",
-      "label": "재다 AI 체성분계",
-      "url": "https://blog.naver.com/riririb/224498338439",
-      "hashes": [],
-      "title": "재다 AI 체성분계",
-      "image": "assets/img/review/zaeda-body-x8.webp",
-      "date": "11월 30일",
-      "featured": true
-    },
-    {
-      "id": "tricell-shampoo",
-      "label": "트리셀 안티 댄드러프 샴푸",
-      "url": "https://blog.naver.com/riririb/224497315613",
-      "hashes": [],
-      "title": "트리셀 안티 댄드러프 샴푸",
-      "image": "assets/img/review/tricell-shampoo.webp",
-      "date": "11월 29일"
-    },
-    {
-      "id": "himpel-fan",
-      "label": "힘펠 제로크 화장실 환풍기",
-      "url": "https://blog.naver.com/riririb/224481848494",
-      "hashes": [],
-      "title": "힘펠 제로크 화장실 환풍기",
-      "image": "assets/img/review/himpel-fan.webp",
-      "date": "11월 18일"
-    },
-    {
-      "id": "ringke-case",
-      "label": "링케 퓨전 마그네틱 케이스",
-      "url": "https://blog.naver.com/riririb/224471521977",
-      "hashes": [],
-      "title": "링케 퓨전 마그네틱 케이스",
-      "image": "assets/img/review/ringke-case.webp",
-      "date": "11월 10일"
-    },
-    {
-      "id": "dashu-downperm",
-      "label": "다슈 울트라 본드 젤 셀프 다운펌",
-      "url": "https://blog.naver.com/riririb/224468506601",
-      "hashes": [],
-      "title": "다슈 울트라 본드 젤 셀프 다운펌",
-      "image": "assets/img/review/dashu-downperm.webp",
-      "date": "11월 7일"
     }
   ],
   "banner": {

@@ -2,8 +2,8 @@
   "_note": "tools/review_keyword.py가 관리한다. 평문 키워드는 두지 않고 정규화(NFC·공백제거·소문자) 후 SHA-256 해시만 남긴다. 손으로 고치지 말 것.",
   "entries": [
     {
-      "id": "christmas-tree",
-      "label": "크리스마스 트리",
+      "id": "2026-12-shop",
+      "label": "크리스마스/트리 → 크리에이터샵",
       "url": "https://cshop.naver.com/riririb_shop?c=1021506704690592",
       "hashes": [
         "44edd2070a34cf676b80a070baf3cbae955c660e2adb5c16d55d8150334f0753",

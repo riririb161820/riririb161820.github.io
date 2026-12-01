@@ -116,7 +116,9 @@ sitemap: false
 
   <!-- 키워드 표: 평문이 아니라 정규화 후 SHA-256 해시만 들어 있다.
        추가·삭제는 tools/review_keyword.py 로 한다. -->
-  <script id="kwdata" type="application/json">{{ site.data["review-keywords"].entries | jsonify }}</script>
+  <!-- label(관리용 이름)은 키워드 자체를 담고 있으므로 페이지에 내보내지 않는다.
+       id·url·hashes만 추린다. -->
+  <script id="kwdata" type="application/json">[{% for e in site.data["review-keywords"].entries %}{"id":{{ e.id | jsonify }},"url":{{ e.url | jsonify }},"hashes":{{ e.hashes | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
   <script>
     (function () {

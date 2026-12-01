@@ -140,8 +140,14 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_add = sub.add_parser("add", help="키워드 묶음을 한 목적지에 등록(같은 id면 덮어씀)")
-    p_add.add_argument("--id", required=True, help="영문 소문자-하이픈 식별자")
-    p_add.add_argument("--label", help="관리용 이름(페이지에는 안 보임)")
+    p_add.add_argument(
+        "--id",
+        required=True,
+        help="영문 소문자-하이픈 식별자. 페이지 소스와 GoatCounter 경로에 그대로 "
+        "노출되므로 키워드를 유추할 수 없는 이름으로 짓는다(예: 2026-12-shop). "
+        "'christmas-tree'처럼 키워드를 번역·음차한 이름은 잠금이 풀린 것과 같다.",
+    )
+    p_add.add_argument("--label", help="관리용 이름. 데이터 파일에만 남고 페이지로는 나가지 않는다")
     p_add.add_argument("--url", required=True, help="통과 시 이동할 주소")
     p_add.add_argument("keywords", nargs="+", help="허용할 키워드들")
     p_add.set_defaults(func=cmd_add)

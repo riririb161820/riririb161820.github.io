@@ -82,9 +82,20 @@ sitemap: false
     .msg { min-height: 22px; margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--warn); }
     .msg.ok { color: var(--mint); }
     .hint { margin: 18px 0 0; font-size: 13px; line-height: 1.6; color: #6d6792; }
-    .escape { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; }
-    .escape a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #4a4578; padding-bottom: 1px; }
-    .escape a:hover { color: var(--text); }
+    .escape { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+              display: flex; flex-direction: column; gap: 10px; }
+    .escape a {
+      display: block;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: var(--dim);
+      text-decoration: none;
+      background: #1b1735;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+    .escape a:hover { color: var(--text); border-color: #554f8a; }
+    .escape b { display: block; color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
     .shake { animation: shake .32s; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -111,7 +122,10 @@ sitemap: false
 
     <!-- 이 페이지는 원래 네이버 블로그로 바로 넘기는 리다이렉트였다. 이미 배포된
          영상·프로필의 /review 링크로 들어온 사람이 막히지 않도록 통로를 남긴다. -->
-    <p class="escape"><a href="https://blog.naver.com/riririb">키워드가 없다면 블로그 보러 가기 →</a></p>
+    <div class="escape">
+      <a href="https://cshop.naver.com/riririb_shop"><b>전체 상품 보러 가기 →</b>키워드가 없다면 여기로</a>
+      <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList"><b>상품 리뷰 보러 가기 →</b>제품 후기가 궁금하다면 여기로</a>
+    </div>
   </main>
 
   <!-- 키워드 표: 평문이 아니라 정규화 후 SHA-256 해시만 들어 있다.

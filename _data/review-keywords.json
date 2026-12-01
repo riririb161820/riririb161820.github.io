@@ -56,5 +56,9 @@
       "image": "assets/img/review/dashu-downperm.webp",
       "date": "11월 7일"
     }
-  ]
+  ],
+  "banner": {
+    "text": "지금은 크리스마스 기획전",
+    "url": "https://cshop.naver.com/riririb_shop"
+  }
 }

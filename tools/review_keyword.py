@@ -51,16 +51,25 @@ def digest(keyword: str) -> str:
     return hashlib.sha256(normalize(keyword).encode("utf-8")).hexdigest()
 
 
+def load_raw() -> dict:
+    if not DATA.exists():
+        return {}
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
 def load() -> list[dict]:
     if not DATA.exists():
         return []
-    raw = json.loads(DATA.read_text(encoding="utf-8"))
-    return raw.get("entries", [])
+    return load_raw().get("entries", [])
 
 
-def save(entries: list[dict]) -> None:
+def save(entries: list[dict], banner: dict | None = "keep") -> None:
     DATA.parent.mkdir(parents=True, exist_ok=True)
+    if banner == "keep":
+        banner = load_raw().get("banner")
     payload = {"_note": NOTE, "entries": entries}
+    if banner:
+        payload["banner"] = banner
     DATA.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -136,6 +145,26 @@ def cmd_card(args: argparse.Namespace) -> int:
     entries.append(entry)
     save(entries)
     print(f"[+] 카드 {args.id}: {entry['title']} → {entry['url']}")
+    return 0
+
+
+def cmd_banner(args: argparse.Namespace) -> int:
+    """맨 위 띠(크리에이터샵 바로가기)를 바꾼다. --off 로 숨긴다."""
+    entries = load()
+    if args.off:
+        save(entries, banner=None)
+        print("[-] 띠 숨김")
+        return 0
+    cur = load_raw().get("banner") or {}
+    banner = {
+        "text": args.text or cur.get("text"),
+        "url": args.url or cur.get("url"),
+    }
+    if not banner["text"] or not banner["url"]:
+        print("[!] --text 와 --url 이 필요하다", file=sys.stderr)
+        return 1
+    save(entries, banner=banner)
+    print(f"[+] 띠: {banner['text']} → {banner['url']}")
     return 0
 
 
@@ -215,6 +244,12 @@ def main() -> int:
     p_cd.add_argument("--featured", action="store_true", help="맨 위 큰 카드로")
     p_cd.add_argument("--not-featured", dest="not_featured", action="store_true")
     p_cd.set_defaults(func=cmd_card)
+
+    p_bn = sub.add_parser("banner", help="맨 위 크리에이터샵 띠 문구·주소")
+    p_bn.add_argument("--text", help="띠에 보일 한 줄 (예: 지금은 크리스마스 기획전)")
+    p_bn.add_argument("--url", help="띠를 누르면 갈 주소")
+    p_bn.add_argument("--off", action="store_true", help="띠 숨기기")
+    p_bn.set_defaults(func=cmd_banner)
 
     p_or = sub.add_parser("order", help="카드 순서 변경")
     p_or.add_argument("ids", nargs="+")

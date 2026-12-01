@@ -5,7 +5,7 @@ sitemap: false
 ---
 {% assign items = site.data["review-keywords"].entries %}
 {% assign cards = items | where_exp: "e", "e.title" %}
-{% assign promo = items | where_exp: "e", "e.hashes.size > 0" | first %}
+{% assign banner = site.data["review-keywords"].banner %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -59,7 +59,9 @@ sitemap: false
       background: var(--coral-soft); border: 1px solid #f6d7d4; border-radius: 12px;
       color: var(--coral-deep); font-size: 14px; font-weight: 700; text-decoration: none;
     }
-    .promo em { font-style: normal; margin-left: auto; font-size: 13px; }
+    .promo b { font-weight: 800; }
+    .promo .note { color: #b4655f; font-weight: 600; font-size: 13px; }
+    .promo em { font-style: normal; margin-left: auto; font-size: 15px; }
     .dots { display: flex; gap: 4px; flex: none; }
     .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
 
@@ -137,10 +139,12 @@ sitemap: false
     </div>
   </header>
 
-  {% if promo %}
-  <a class="promo" href="{{ promo.url }}">
+  <!-- 크리에이터샵 바로가기. 기획전이 곧 샵 메인이라 링크를 하나로 합쳤다.
+       문구·주소는 tools/review_keyword.py banner 로 바꾼다. -->
+  {% if banner %}
+  <a class="promo" href="{{ banner.url }}">
     <span class="dots"><i style="background:#e35d55"></i><i style="background:#f2c469"></i><i style="background:#79c98f"></i></span>
-    크리스마스 기획전 열려 있어요<em>보러 가기 →</em>
+    <b>크리에이터샵</b><span class="note">{{ banner.text }}</span><em>→</em>
   </a>
   {% endif %}
 
@@ -171,8 +175,8 @@ sitemap: false
   </div>
 
   <nav class="more">
-    <a href="https://cshop.naver.com/riririb_shop">전체 상품 보러 가기</a>
     <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList">블로그 상품 리뷰 전체</a>
+    <a href="https://blog.naver.com/riririb">블로그 홈</a>
   </nav>
 
   <details>

@@ -3,237 +3,270 @@ layout: null
 permalink: /review/
 sitemap: false
 ---
+{% assign items = site.data["review-keywords"].entries %}
+{% assign cards = items | where_exp: "e", "e.title" %}
+{% assign promo = items | where_exp: "e", "e.hashes.size > 0" | first %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>영상 키워드 확인</title>
+  <title>리리리뷰 — 영상에서 본 제품</title>
   <!-- 브릿지 페이지는 검색엔진에 색인시키지 않는다. -->
   <meta name="robots" content="noindex, nofollow">
-  <!-- Referer 값은 브라우저가 정하므로 위조할 수 없다. unsafe-url로 경로까지 보내
-       유입분석에 origin이 아니라 'https://riririb.com/review/'로 찍히게 한다. -->
+  <!-- Referer 값은 브라우저가 정한다. unsafe-url로 경로까지 보내 네이버 유입분석에
+       origin이 아니라 'https://riririb.com/review/'로 찍히게 한다. -->
   <meta name="referrer" content="unsafe-url">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <style>
+    /* 색은 크리에이터샵 로고에서 직접 뽑았다(riri-review.png 픽셀 추출):
+       코랄 #E35D55 · 노랑 #F2C469 · 초록 #79C98F · 글자 네이비 #43617A · 바탕 #F7FBFD */
     :root {
-      --bg: #181430;
-      --card: #221d3f;
-      --line: #3a3463;
-      --mint: #46e5a6;
-      --text: #ffffff;
-      --dim: #9f9ac0;
-      --warn: #ff8ba0;
+      --bg: #f7fbfd;
+      --ink: #27384a;
+      --ink2: #5d7589;
+      --line: #dde7ee;
+      --coral: #e35d55;
+      --coral-deep: #c9463f;
+      --coral-soft: #fdeeec;
+      --yellow: #f2c469;
+      --green: #79c98f;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      background-color: var(--bg);
-      background-image: radial-gradient(120% 90% at 50% 0%, #241e46 0%, #181430 60%);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
       font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
       -webkit-font-smoothing: antialiased;
+      padding: 26px 18px 40px;
     }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 36px 26px 30px;
-      text-align: center;
-    }
-    .mark { font: 600 13px ui-monospace, monospace; color: var(--dim); letter-spacing: .4px; }
-    h1 { font-size: 23px; line-height: 1.45; font-weight: 800; margin: 14px 0 8px; letter-spacing: -.5px; }
-    h1 em { font-style: normal; background: var(--mint); color: var(--bg); padding: 0 8px; border-radius: 7px; }
-    .sub { font-size: 15px; line-height: 1.6; color: var(--dim); margin: 0 0 24px; }
-    form { display: flex; flex-direction: column; gap: 10px; }
-    input {
-      width: 100%;
-      padding: 15px 16px;
-      font-size: 17px;
-      font-family: inherit;
-      color: var(--text);
-      background: #15112b;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      text-align: center;
-    }
-    input::placeholder { color: #6d6792; }
-    input:focus { outline: none; border-color: var(--mint); }
-    button {
-      padding: 15px 16px;
-      font-size: 17px;
-      font-weight: 800;
-      font-family: inherit;
-      color: var(--bg);
-      background: var(--mint);
-      border: 0;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .55; cursor: default; }
-    .msg { min-height: 22px; margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--warn); }
-    .msg.ok { color: var(--mint); }
-    .hint { margin: 18px 0 0; font-size: 13px; line-height: 1.6; color: #6d6792; }
-    .escape { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
-              display: flex; flex-direction: column; gap: 10px; }
-    .escape a {
-      display: block;
-      padding: 12px 14px;
-      font-size: 14.5px;
-      color: var(--dim);
-      text-decoration: none;
-      background: #1b1735;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-    }
-    .escape a:hover { color: var(--text); border-color: #554f8a; }
-    .escape b { display: block; color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-    .shake { animation: shake .32s; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-    @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+    .wrap { max-width: 480px; margin: 0 auto; }
 
-    /* 좁고 낮은 화면(아이폰 듀오 전면 커버 등)에서 스크롤 없이 한 화면에 들어오게 압축한다.
-       입력창 글자는 16px 밑으로 내리지 않는다 — iOS가 자동 확대해 화면이 튄다. */
-    @media (max-height: 700px) {
-      body { padding: 14px 16px; }
-      .card { padding: 22px 20px 18px; border-radius: 16px; }
-      .mark { font-size: 12px; }
-      h1 { font-size: 20px; margin: 9px 0 6px; }
-      .sub { font-size: 13.5px; margin-bottom: 16px; }
-      input, button { padding: 12px 14px; font-size: 16px; }
-      .msg { min-height: 18px; margin-top: 10px; font-size: 13px; }
-      .hint { margin-top: 12px; font-size: 12px; }
-      .escape { margin-top: 14px; padding-top: 12px; gap: 8px; }
-      .escape a { padding: 10px 12px; font-size: 12.5px; border-radius: 10px; }
-      .escape b { font-size: 13.5px; }
+    /* 머리말 — 가운데 정렬 대신 로고를 왼쪽에 두고 글을 옆에 붙인다 */
+    header { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+    header img { width: 54px; height: 54px; border-radius: 50%; flex: none; }
+    .who { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+    .who span { font: 600 12px/1 ui-monospace, SFMono-Regular, monospace; color: var(--coral); margin-left: 6px; }
+    .who + p { margin: 3px 0 0; font-size: 13.5px; color: var(--ink2); }
+
+    /* 진행 중인 기획전 띠 */
+    .promo {
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 14px; margin-bottom: 18px;
+      background: var(--coral-soft); border: 1px solid #f6d7d4; border-radius: 12px;
+      color: var(--coral-deep); font-size: 14px; font-weight: 700; text-decoration: none;
     }
-    @media (max-height: 560px) {
-      .sub { display: none; }           /* 안내 문구는 제목으로 대체된다 */
-      .hint { margin-top: 10px; }
+    .promo em { font-style: normal; margin-left: auto; font-size: 13px; }
+    .dots { display: flex; gap: 4px; flex: none; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+
+    h2 { font-size: 13px; font-weight: 800; color: var(--ink2); letter-spacing: .2px; margin: 0 0 10px; }
+
+    a.item { display: block; text-decoration: none; color: inherit; }
+    a.item img { display: block; width: 100%; height: auto; background: #eef3f7; }
+
+    /* 맨 위 큰 카드 */
+    .lead {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; margin-bottom: 22px;
+    }
+    .lead .body { padding: 13px 15px 15px; }
+    .lead .t { font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+    .lead .d { margin-top: 4px; font-size: 13px; color: var(--ink2); }
+    .flag {
+      display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 999px;
+      background: var(--coral); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .2px;
+    }
+
+    /* 나머지 카드 2열 */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid .item {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .grid .body { padding: 9px 11px 11px; }
+    .grid .t { font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.2px; }
+    .grid .d { margin-top: 3px; font-size: 11.5px; color: var(--ink2); }
+
+    /* 고정 링크 */
+    .more { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px;
+            display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .more a { font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
+              border-bottom: 2px solid var(--yellow); padding-bottom: 1px; }
+
+    /* 키워드 입력 — 평소엔 접어둔다 */
+    details { margin-top: 18px; }
+    summary { font-size: 13px; color: var(--ink2); cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "＋ "; color: var(--coral); font-weight: 800; }
+    details[open] summary::before { content: "－ "; }
+    .kw { display: flex; gap: 7px; margin-top: 10px; }
+    .kw input {
+      flex: 1; min-width: 0; padding: 11px 13px; font-size: 16px; font-family: inherit;
+      color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    }
+    .kw input:focus { outline: none; border-color: var(--coral); }
+    .kw button {
+      padding: 11px 18px; font-size: 15px; font-weight: 800; font-family: inherit;
+      color: #fff; background: var(--coral); border: 0; border-radius: 10px; cursor: pointer;
+    }
+    .kw button:disabled { opacity: .5; cursor: default; }
+    .msg { margin: 9px 0 0; font-size: 13px; line-height: 1.5; color: var(--coral-deep); }
+    .msg.ok { color: #2f8f58; }
+
+    footer { margin-top: 26px; font-size: 11.5px; color: #9bb0c0; }
+
+    /* 아주 좁은 화면(320px대)에서는 기획전 띠의 꼬리말을 접고 카드를 한 줄로 */
+    @media (max-width: 360px) {
+      .grid { grid-template-columns: 1fr; }
+      .promo em { display: none; }
+      .promo { font-size: 13.5px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="mark">riri.review</div>
-    <h1>영상에 나온 <em>키워드</em>를<br>입력해 주세요</h1>
-    <p class="sub">영상 마지막 화면의 단어를 그대로 적으면<br>해당 페이지로 이동합니다.</p>
+<div class="wrap">
 
-    <form id="f" autocomplete="off">
-      <input id="kw" type="text" inputmode="text" placeholder="키워드 입력"
-             aria-label="영상에 나온 키워드" autocapitalize="off" spellcheck="false" required>
+  <header>
+    <img src="/assets/img/review/riri-review-logo.webp" width="54" height="54" alt="리리리뷰 로고">
+    <div>
+      <div class="who">리리리뷰<span>.review</span></div>
+      <p>영상에서 본 제품, 아래에서 고르면 바로 갑니다.</p>
+    </div>
+  </header>
+
+  {% if promo %}
+  <a class="promo" href="{{ promo.url }}">
+    <span class="dots"><i style="background:#e35d55"></i><i style="background:#f2c469"></i><i style="background:#79c98f"></i></span>
+    크리스마스 기획전 열려 있어요<em>보러 가기 →</em>
+  </a>
+  {% endif %}
+
+  {% assign lead = cards | where: "featured", true | first %}
+  {% if lead %}
+  <h2>방금 본 영상이 이거였나요?</h2>
+  <a class="item lead" href="{{ lead.url }}" data-id="{{ lead.id }}">
+    <img src="/{{ lead.image }}" alt="{{ lead.title }}" width="480" height="480" fetchpriority="high">
+    <div class="body">
+      <span class="flag">가장 최근</span>
+      <div class="t">{{ lead.title }}</div>
+      <div class="d">{{ lead.date }} 후기</div>
+    </div>
+  </a>
+  {% endif %}
+
+  <h2>그 전에 올린 것들</h2>
+  <div class="grid">
+    {% for c in cards %}{% unless c.featured %}
+    <a class="item" href="{{ c.url }}" data-id="{{ c.id }}">
+      <img src="/{{ c.image }}" alt="{{ c.title }}" width="240" height="240" loading="lazy">
+      <div class="body">
+        <div class="t">{{ c.title }}</div>
+        <div class="d">{{ c.date }}</div>
+      </div>
+    </a>
+    {% endunless %}{% endfor %}
+  </div>
+
+  <nav class="more">
+    <a href="https://cshop.naver.com/riririb_shop">전체 상품 보러 가기</a>
+    <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList">블로그 상품 리뷰 전체</a>
+  </nav>
+
+  <details>
+    <summary>영상에서 받은 키워드가 있다면</summary>
+    <form class="kw" id="f" autocomplete="off">
+      <input id="kw" type="text" placeholder="키워드 입력" aria-label="영상에서 받은 키워드"
+             autocapitalize="off" spellcheck="false" required>
       <button id="go" type="submit">확인</button>
     </form>
-
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
-    <p class="hint">띄어쓰기와 대소문자는 달라도 괜찮습니다.</p>
+  </details>
 
-    <!-- 이 페이지는 원래 네이버 블로그로 바로 넘기는 리다이렉트였다. 이미 배포된
-         영상·프로필의 /review 링크로 들어온 사람이 막히지 않도록 통로를 남긴다. -->
-    <div class="escape">
-      <a href="https://cshop.naver.com/riririb_shop"><b>전체 상품 보러 가기 →</b>키워드가 없다면 여기로</a>
-      <a href="https://blog.naver.com/PostList.naver?blogId=riririb&amp;categoryNo=19&amp;from=postList"><b>상품 리뷰 보러 가기 →</b>제품 후기가 궁금하다면 여기로</a>
-    </div>
-  </main>
+  <footer>riririb.com</footer>
+</div>
 
-  <!-- 키워드 표: 평문이 아니라 정규화 후 SHA-256 해시만 들어 있다.
-       추가·삭제는 tools/review_keyword.py 로 한다. -->
-  <!-- label(관리용 이름)은 키워드 자체를 담고 있으므로 페이지에 내보내지 않는다.
-       id·url·hashes만 추린다. -->
-  <script id="kwdata" type="application/json">[{% for e in site.data["review-keywords"].entries %}{"id":{{ e.id | jsonify }},"url":{{ e.url | jsonify }},"hashes":{{ e.hashes | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<!-- 키워드 표: 평문이 아니라 정규화 후 SHA-256 해시만 담는다(tools/review_keyword.py가 관리).
+     label·title 처럼 키워드를 유추시킬 수 있는 값은 내보내지 않는다. -->
+<script id="kwdata" type="application/json">[{% for e in items %}{% if e.hashes.size > 0 %}{"id":{{ e.id | jsonify }},"url":{{ e.url | jsonify }},"hashes":{{ e.hashes | jsonify }}},{% endif %}{% endfor %}null]</script>
 
-  <script>
-    (function () {
-      var entries = [];
-      try { entries = JSON.parse(document.getElementById("kwdata").textContent) || []; } catch (e) {}
+<script>
+  (function () {
+    var entries = [];
+    try {
+      entries = (JSON.parse(document.getElementById("kwdata").textContent) || []).filter(Boolean);
+    } catch (e) {}
 
-      var form = document.getElementById("f");
-      var input = document.getElementById("kw");
-      var button = document.getElementById("go");
-      var msg = document.getElementById("msg");
-      var card = document.querySelector(".card");
+    function track(path) {
+      try {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: path, title: "review", event: true });
+        }
+      } catch (e) {}
+    }
 
-      // tools/review_keyword.py 의 normalize()와 반드시 같은 규칙이어야 한다.
-      function normalize(s) {
-        return s.normalize("NFC").replace(/\s+/g, "").toLowerCase();
-      }
+    // 어떤 카드를 눌렀는지 센다 — 영상별 유입을 이걸로 본다.
+    document.querySelectorAll("a.item").forEach(function (a) {
+      a.addEventListener("click", function () { track("review-card/" + a.dataset.id); });
+    });
+    document.querySelectorAll(".promo, .more a").forEach(function (a, i) {
+      a.addEventListener("click", function () { track("review-link/" + (a.className === "promo" ? "promo" : i)); });
+    });
 
-      function sha256(text) {
-        var bytes = new TextEncoder().encode(text);
-        return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
-          return Array.prototype.map
-            .call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); })
-            .join("");
-        });
-      }
+    var form = document.getElementById("f");
+    var input = document.getElementById("kw");
+    var button = document.getElementById("go");
+    var msg = document.getElementById("msg");
 
-      // GoatCounter 이벤트. 스크립트가 없거나 차단돼도 흐름에 영향 없게 감싼다.
-      function track(path) {
-        try {
-          if (window.goatcounter && window.goatcounter.count) {
-            window.goatcounter.count({ path: path, title: "review keyword", event: true });
-          }
-        } catch (e) {}
-      }
+    // tools/review_keyword.py 의 normalize()와 같은 규칙이어야 한다.
+    function normalize(s) { return s.normalize("NFC").replace(/\s+/g, "").toLowerCase(); }
 
-      function fail(text) {
-        msg.textContent = text;
+    function sha256(text) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+        return Array.prototype.map
+          .call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); })
+          .join("");
+      });
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var raw = normalize(input.value);
+      if (!raw) { msg.className = "msg"; msg.textContent = "키워드를 입력해 주세요."; return; }
+      if (!(window.crypto && crypto.subtle)) {
         msg.className = "msg";
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-        input.select();
+        msg.textContent = "이 브라우저에서는 확인이 안 됩니다. 위 카드에서 골라 주세요.";
+        return;
       }
-
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var raw = input.value;
-        if (!normalize(raw)) { fail("키워드를 입력해 주세요."); return; }
-
-        if (!(window.crypto && crypto.subtle)) {
-          fail("브라우저가 이 기능을 지원하지 않습니다. 다른 브라우저에서 열어 주세요.");
+      button.disabled = true;
+      sha256(raw).then(function (hex) {
+        var hit = null;
+        for (var i = 0; i < entries.length; i++) {
+          if ((entries[i].hashes || []).indexOf(hex) !== -1) { hit = entries[i]; break; }
+        }
+        if (!hit) {
+          button.disabled = false;
+          track("review-keyword/miss");
+          msg.className = "msg";
+          msg.textContent = "그 키워드는 없네요. 위 카드에서 골라도 됩니다.";
           return;
         }
-
-        button.disabled = true;
-        sha256(normalize(raw)).then(function (hex) {
-          var hit = null;
-          for (var i = 0; i < entries.length; i++) {
-            if ((entries[i].hashes || []).indexOf(hex) !== -1) { hit = entries[i]; break; }
-          }
-          if (!hit) {
-            button.disabled = false;
-            track("review-keyword/miss");
-            fail("키워드가 맞지 않습니다. 영상 마지막 화면을 다시 확인해 주세요.");
-            return;
-          }
-          track("review-keyword/ok/" + hit.id);
-          msg.textContent = "확인됐습니다. 이동합니다…";
-          msg.className = "msg ok";
-          setTimeout(function () { location.href = hit.url; }, 450);
-        }).catch(function () {
-          button.disabled = false;
-          fail("확인 중 문제가 생겼습니다. 다시 시도해 주세요.");
-        });
+        track("review-keyword/ok/" + hit.id);
+        msg.className = "msg ok";
+        msg.textContent = "맞아요. 이동할게요.";
+        setTimeout(function () { location.href = hit.url; }, 400);
+      }).catch(function () {
+        button.disabled = false;
+        msg.className = "msg";
+        msg.textContent = "확인 중 문제가 생겼습니다. 다시 눌러 주세요.";
       });
+    });
+  })();
+</script>
 
-      input.focus();
-    })();
-  </script>
-
-  <script data-goatcounter="https://riririb.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://riririb.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

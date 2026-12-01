@@ -87,19 +87,69 @@ def cmd_add(args: argparse.Namespace) -> int:
             print(f"[!] 이미 '{entry['id']}'가 쓰는 키워드가 섞여 있다", file=sys.stderr)
             return 1
 
+    prev = next((e for e in entries if e["id"] == args.id), {})
     entries = [e for e in entries if e["id"] != args.id]
-    entries.append(
-        {
-            "id": args.id,
-            "label": args.label or args.id,
-            "url": args.url,
-            "hashes": hashes,
-        }
-    )
+    entry = {
+        "id": args.id,
+        "label": args.label or prev.get("label") or args.id,
+        "url": args.url,
+        "hashes": hashes,
+    }
+    for k in ("title", "image", "date", "featured"):
+        if prev.get(k) is not None:
+            entry[k] = prev[k]
+    entries.append(entry)
     save(entries)
     print(f"[+] {args.id}: 키워드 {len(hashes)}개 → {args.url}")
     for kw in args.keywords:
         print(f"      {kw}  →  {digest(kw)[:12]}…")
+    return 0
+
+
+def cmd_card(args: argparse.Namespace) -> int:
+    """화면에 보이는 카드를 추가·수정한다. 키워드 없이도 카드만 둘 수 있다."""
+    if args.image and not (ROOT / args.image.lstrip("/")).exists():
+        print(f"[!] 이미지 파일이 없다: {args.image}", file=sys.stderr)
+        return 1
+
+    entries = load()
+    prev = next((e for e in entries if e["id"] == args.id), {})
+    entries = [e for e in entries if e["id"] != args.id]
+    entry = {
+        "id": args.id,
+        "label": args.label or prev.get("label") or args.title or args.id,
+        "url": args.url or prev.get("url"),
+        "hashes": prev.get("hashes", []),
+        "title": args.title or prev.get("title"),
+        "image": args.image or prev.get("image"),
+        "date": args.date or prev.get("date"),
+    }
+    if not entry["url"]:
+        print("[!] --url 이 필요하다", file=sys.stderr)
+        return 1
+    if args.featured:
+        for e in entries:
+            e.pop("featured", None)   # featured 는 하나뿐이다
+        entry["featured"] = True
+    elif prev.get("featured") and not args.not_featured:
+        entry["featured"] = True
+    entries.append(entry)
+    save(entries)
+    print(f"[+] 카드 {args.id}: {entry['title']} → {entry['url']}")
+    return 0
+
+
+def cmd_order(args: argparse.Namespace) -> int:
+    """카드 노출 순서를 id 나열 순으로 바꾼다(빠진 id는 뒤에 그대로 남는다)."""
+    entries = load()
+    by_id = {e["id"]: e for e in entries}
+    missing = [i for i in args.ids if i not in by_id]
+    if missing:
+        print(f"[!] 없는 id: {', '.join(missing)}", file=sys.stderr)
+        return 1
+    rest = [e for e in entries if e["id"] not in args.ids]
+    save([by_id[i] for i in args.ids] + rest)
+    print("[+] 순서 변경:", " → ".join(args.ids))
     return 0
 
 
@@ -120,8 +170,11 @@ def cmd_list(_: argparse.Namespace) -> int:
         print("등록된 키워드 없음")
         return 0
     for e in entries:
-        print(f"{e['id']:<24} 키워드 {len(e.get('hashes', [])):>2}개  {e['label']}")
-        print(f"{'':<24} → {e['url']}")
+        tag = "★카드" if e.get("featured") else ("　카드" if e.get("title") else "　게이트")
+        print(f"{e['id']:<18} {tag} 키워드 {len(e.get('hashes', [])):>2}개  {e.get('title') or e['label']}")
+        print(f"{'':<18} → {e['url']}")
+        if e.get("image"):
+            print(f"{'':<18}   이미지 {e['image']}")
     return 0
 
 
@@ -151,6 +204,21 @@ def main() -> int:
     p_add.add_argument("--url", required=True, help="통과 시 이동할 주소")
     p_add.add_argument("keywords", nargs="+", help="허용할 키워드들")
     p_add.set_defaults(func=cmd_add)
+
+    p_cd = sub.add_parser("card", help="화면에 보이는 카드 추가·수정")
+    p_cd.add_argument("--id", required=True)
+    p_cd.add_argument("--title", help="카드에 보일 제목")
+    p_cd.add_argument("--url", help="누르면 갈 주소")
+    p_cd.add_argument("--image", help="저장소 기준 경로 (예: assets/img/review/foo.webp)")
+    p_cd.add_argument("--date", help="카드에 보일 날짜 표기 (예: 11월 30일)")
+    p_cd.add_argument("--label", help="관리용 이름")
+    p_cd.add_argument("--featured", action="store_true", help="맨 위 큰 카드로")
+    p_cd.add_argument("--not-featured", dest="not_featured", action="store_true")
+    p_cd.set_defaults(func=cmd_card)
+
+    p_or = sub.add_parser("order", help="카드 순서 변경")
+    p_or.add_argument("ids", nargs="+")
+    p_or.set_defaults(func=cmd_order)
 
     p_rm = sub.add_parser("remove", help="id로 삭제")
     p_rm.add_argument("--id", required=True)

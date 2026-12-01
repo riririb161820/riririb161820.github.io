@@ -8,29 +8,196 @@ sitemap: false
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>네이버 블로그로 이동합니다</title>
-  <!-- 이 페이지는 리다이렉트 전용이므로 검색엔진에 색인시키지 않는다. -->
+  <title>영상 키워드 확인</title>
+  <!-- 브릿지 페이지는 검색엔진에 색인시키지 않는다. -->
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://blog.naver.com/riririb">
-  <!-- Referer 값은 브라우저가 정하므로 인스타그램 주소로 위조할 수 없다.
-       대신 unsafe-url로 경로까지 보내, 네이버 유입분석에 origin('https://riririb.com/')이
-       아니라 'https://riririb.com/review/'로 찍히게 한다 — 채널별 경로를 다르게 두면 구분된다.
-       기본 정책(strict-origin-when-cross-origin)은 경로를 잘라내므로 명시가 필요하다.
-       이 페이지는 공개 리다이렉트 스텁이라 전체 URL이 노출돼도 문제없다. -->
+  <!-- Referer 값은 브라우저가 정하므로 위조할 수 없다. unsafe-url로 경로까지 보내
+       유입분석에 origin이 아니라 'https://riririb.com/review/'로 찍히게 한다. -->
   <meta name="referrer" content="unsafe-url">
-  <!-- JS가 꺼져 있어도 이동하도록 meta refresh를 함께 둔다. -->
-  <meta http-equiv="refresh" content="0; url=https://blog.naver.com/riririb">
-  <script>
-    // replace()를 써야 뒤로가기가 이 페이지로 되돌아오지 않는다.
-    location.replace("https://blog.naver.com/riririb");
-  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
   <style>
-    body { font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
-           display: flex; align-items: center; justify-content: center;
-           min-height: 100vh; margin: 0; color: #333; }
+    :root {
+      --bg: #181430;
+      --card: #221d3f;
+      --line: #3a3463;
+      --mint: #46e5a6;
+      --text: #ffffff;
+      --dim: #9f9ac0;
+      --warn: #ff8ba0;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--bg);
+      background-image: radial-gradient(120% 90% at 50% 0%, #241e46 0%, #181430 60%);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 26px 30px;
+      text-align: center;
+    }
+    .mark { font: 600 13px ui-monospace, monospace; color: var(--dim); letter-spacing: .4px; }
+    h1 { font-size: 23px; line-height: 1.45; font-weight: 800; margin: 14px 0 8px; letter-spacing: -.5px; }
+    h1 em { font-style: normal; background: var(--mint); color: var(--bg); padding: 0 8px; border-radius: 7px; }
+    .sub { font-size: 15px; line-height: 1.6; color: var(--dim); margin: 0 0 24px; }
+    form { display: flex; flex-direction: column; gap: 10px; }
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-family: inherit;
+      color: var(--text);
+      background: #15112b;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+    input::placeholder { color: #6d6792; }
+    input:focus { outline: none; border-color: var(--mint); }
+    button {
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--bg);
+      background: var(--mint);
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: default; }
+    .msg { min-height: 22px; margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--warn); }
+    .msg.ok { color: var(--mint); }
+    .hint { margin: 18px 0 0; font-size: 13px; line-height: 1.6; color: #6d6792; }
+    .escape { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .escape a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #4a4578; padding-bottom: 1px; }
+    .escape a:hover { color: var(--text); }
+    .shake { animation: shake .32s; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
   </style>
 </head>
 <body>
-  <p>자동으로 이동하지 않으면 <a href="https://blog.naver.com/riririb">여기를 눌러 주세요</a>.</p>
+  <main class="card">
+    <div class="mark">riri.devlog</div>
+    <h1>영상에 나온 <em>키워드</em>를<br>입력해 주세요</h1>
+    <p class="sub">영상 마지막 화면의 단어를 그대로 적으면<br>해당 페이지로 이동합니다.</p>
+
+    <form id="f" autocomplete="off">
+      <input id="kw" type="text" inputmode="text" placeholder="키워드 입력"
+             aria-label="영상에 나온 키워드" autocapitalize="off" spellcheck="false" required>
+      <button id="go" type="submit">확인</button>
+    </form>
+
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="hint">띄어쓰기와 대소문자는 달라도 괜찮습니다.</p>
+
+    <!-- 이 페이지는 원래 네이버 블로그로 바로 넘기는 리다이렉트였다. 이미 배포된
+         영상·프로필의 /review 링크로 들어온 사람이 막히지 않도록 통로를 남긴다. -->
+    <p class="escape"><a href="https://blog.naver.com/riririb">키워드가 없다면 블로그 보러 가기 →</a></p>
+  </main>
+
+  <!-- 키워드 표: 평문이 아니라 정규화 후 SHA-256 해시만 들어 있다.
+       추가·삭제는 tools/review_keyword.py 로 한다. -->
+  <script id="kwdata" type="application/json">{{ site.data["review-keywords"].entries | jsonify }}</script>
+
+  <script>
+    (function () {
+      var entries = [];
+      try { entries = JSON.parse(document.getElementById("kwdata").textContent) || []; } catch (e) {}
+
+      var form = document.getElementById("f");
+      var input = document.getElementById("kw");
+      var button = document.getElementById("go");
+      var msg = document.getElementById("msg");
+      var card = document.querySelector(".card");
+
+      // tools/review_keyword.py 의 normalize()와 반드시 같은 규칙이어야 한다.
+      function normalize(s) {
+        return s.normalize("NFC").replace(/\s+/g, "").toLowerCase();
+      }
+
+      function sha256(text) {
+        var bytes = new TextEncoder().encode(text);
+        return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+          return Array.prototype.map
+            .call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); })
+            .join("");
+        });
+      }
+
+      // GoatCounter 이벤트. 스크립트가 없거나 차단돼도 흐름에 영향 없게 감싼다.
+      function track(path) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path, title: "review keyword", event: true });
+          }
+        } catch (e) {}
+      }
+
+      function fail(text) {
+        msg.textContent = text;
+        msg.className = "msg";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        input.select();
+      }
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var raw = input.value;
+        if (!normalize(raw)) { fail("키워드를 입력해 주세요."); return; }
+
+        if (!(window.crypto && crypto.subtle)) {
+          fail("브라우저가 이 기능을 지원하지 않습니다. 다른 브라우저에서 열어 주세요.");
+          return;
+        }
+
+        button.disabled = true;
+        sha256(normalize(raw)).then(function (hex) {
+          var hit = null;
+          for (var i = 0; i < entries.length; i++) {
+            if ((entries[i].hashes || []).indexOf(hex) !== -1) { hit = entries[i]; break; }
+          }
+          if (!hit) {
+            button.disabled = false;
+            track("review-keyword/miss");
+            fail("키워드가 맞지 않습니다. 영상 마지막 화면을 다시 확인해 주세요.");
+            return;
+          }
+          track("review-keyword/ok/" + hit.id);
+          msg.textContent = "확인됐습니다. 이동합니다…";
+          msg.className = "msg ok";
+          setTimeout(function () { location.href = hit.url; }, 450);
+        }).catch(function () {
+          button.disabled = false;
+          fail("확인 중 문제가 생겼습니다. 다시 시도해 주세요.");
+        });
+      });
+
+      input.focus();
+    })();
+  </script>
+
+  <script data-goatcounter="https://riririb.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

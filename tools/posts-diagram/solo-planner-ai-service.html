@@ -46,6 +46,20 @@
   .n .v small { font-size: 24px; color: #fff; margin-left: 4px; }
   .n .k { font-size: 19px; font-weight: 700; margin-top: 4px; }
   .n .d { font-size: 15px; color: #9F9AC0; margin-top: 4px; }
+
+  /* ledger (2편) */
+  .cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; margin-top: 4px; }
+  .col { background: #2b2748; border: 1.5px solid #4a4578; border-radius: 12px; overflow: hidden; }
+  .col .ch { background: #342f58; padding: 11px 12px; }
+  .col .cl { font: 800 13px ui-monospace, monospace; color: #46E5A6; letter-spacing: .5px; }
+  .col .cn { font-size: 17px; font-weight: 800; margin-top: 3px; line-height: 1.25; }
+  .col .cb { padding: 13px; font-size: 15px; line-height: 1.5; color: #d9d6f2; height: 212px; }
+  .col .ex { margin-top: 12px; padding-top: 11px; border-top: 1px solid #4a4578; font-size: 13.5px; color: #9F9AC0; }
+  .ban { margin: 0 12px 12px; padding: 9px 10px; border-radius: 8px; text-align: center;
+         font-size: 15px; font-weight: 800; background: #4a2740; color: #ff9db3; border: 1.5px solid #6b3a5c; }
+  .ban.soft { background: #2f3a52; color: #9fc4ff; border-color: #3f5273; }
+  .stat { position: absolute; left: 56px; right: 56px; bottom: 34px; display: flex; gap: 34px; font-size: 17px; color: #9F9AC0; }
+  .stat b { color: #46E5A6; font-size: 20px; }
 </style>
 
 <div class="cut" id="flow">
@@ -87,6 +101,46 @@
     <div class="n"><div class="v">591</div><div class="k">정책 설문 문항</div><div class="d">22개 영역 · 팀원 10명</div></div>
     <div class="n"><div class="v">99</div><div class="k">독립 리뷰 기록</div><div class="d">코드 + 정책 문서 리뷰</div></div>
     <div class="n"><div class="v">1<small>명</small></div><div class="k">기획자</div><div class="d">디자이너 0 · 인프라만 개발팀 지원</div></div>
+  </div>
+</div>
+
+
+<div class="cut" id="ledger">
+  <div class="mark">riri.devlog</div>
+  <h1>미결 장부 — 칸마다 <span class="m">AI 금지 규칙</span></h1>
+  <div class="sub">결정을 다섯 칸으로 나누고, 칸마다 「AI가 혼자 정하지 말 것」을 적어 둔다</div>
+  <div class="cols">
+    <div class="col">
+      <div class="ch"><div class="cl">A</div><div class="cn">사용자<br>결정 대기</div></div>
+      <div class="cb">내가 답해야<br>결정되는 것<div class="ex">지금 4건이<br>내 답을 기다린다</div></div>
+      <div class="ban">결정 금지</div>
+    </div>
+    <div class="col">
+      <div class="ch"><div class="cl">B</div><div class="cn">외부<br>회신 대기</div></div>
+      <div class="cb">다른 회사·다른 팀<br>답을 기다리는 것<div class="ex">회신이 오면<br>그날 바로 반영</div></div>
+      <div class="ban">결정 금지</div>
+    </div>
+    <div class="col">
+      <div class="ch"><div class="cl">C</div><div class="cn">착수 전<br>검증</div></div>
+      <div class="cb">확인 없이<br>만들면 안 되는 것<div class="ex">실측 전에는<br>코드를 안 쓴다</div></div>
+      <div class="ban">구현 금지</div>
+    </div>
+    <div class="col">
+      <div class="ch"><div class="cl">D</div><div class="cn">확정<br>(차수 번호)</div></div>
+      <div class="cb">끝난 결정<br>오늘로 225차<div class="ex">지우지 않고<br>취소선 + 근거</div></div>
+      <div class="ban">뒤집기 금지</div>
+    </div>
+    <div class="col">
+      <div class="ch"><div class="cl">E</div><div class="cn">실무<br>결정</div></div>
+      <div class="cb">정했지만<br>최종 승인 전<div class="ex">확정을<br>덮어쓰지 못한다</div></div>
+      <div class="ban soft">변경 제안만</div>
+    </div>
+  </div>
+  <div class="stat">
+    <span>장부 <b>2,770</b>줄</span>
+    <span>그중 끝난 결정 <b>87%</b></span>
+    <span>종결 표시 <b>76</b>곳</span>
+    <span>내 답 대기 <b>4</b>건</span>
   </div>
 </div>
 

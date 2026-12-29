@@ -164,20 +164,22 @@ sitemap: false
     <h1>사보고 써보고 고른 것들</h1>
     <p>영상에서 보신 제품, 샵에 모아 뒀어요.</p>
     <div class="btn">전체 상품 보러 가기 <span>→</span></div>
+    {% if banner.text and banner.text != "" %}
     <div class="now">
       <span class="dots"><i style="background:#e35d55"></i><i style="background:#f2c469"></i><i style="background:#79c98f"></i></span>
       {{ banner.text }}
     </div>
+    {% endif %}
   </a>
   {% endif %}
 
   {% assign lead = cards | where: "featured", true | first %}
   {% if lead %}
-  <h2>방금 본 영상에 나온 모음이에요</h2>
+  <h2>{{ lead.heading | default: "방금 본 영상에 나온 모음이에요" }}</h2>
   <a class="item lead" href="{{ lead.url }}" data-id="{{ lead.id }}">
     <img src="/{{ lead.image }}" alt="{{ lead.title }}" width="480" height="480" fetchpriority="high">
     <div class="body">
-      <span class="flag">진행 중</span>
+      <span class="flag">{{ lead.badge | default: "진행 중" }}</span>
       <div class="t">{{ lead.title }}</div>
       <div class="d">{{ lead.date }}</div>
     </div>

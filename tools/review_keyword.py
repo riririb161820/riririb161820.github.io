@@ -104,7 +104,7 @@ def cmd_add(args: argparse.Namespace) -> int:
         "url": args.url,
         "hashes": hashes,
     }
-    for k in ("title", "image", "date", "featured"):
+    for k in ("title", "image", "date", "heading", "badge", "featured"):
         if prev.get(k) is not None:
             entry[k] = prev[k]
     entries.append(entry)
@@ -133,6 +133,11 @@ def cmd_card(args: argparse.Namespace) -> int:
         "image": args.image or prev.get("image"),
         "date": args.date or prev.get("date"),
     }
+    # 큰 카드일 때만 쓰인다. 비워 두면 페이지 기본 문구(모음 / 진행 중)가 나온다.
+    for k in ("heading", "badge"):
+        value = getattr(args, k) or prev.get(k)
+        if value:
+            entry[k] = value
     if not entry["url"]:
         print("[!] --url 이 필요하다", file=sys.stderr)
         return 1
@@ -157,14 +162,14 @@ def cmd_banner(args: argparse.Namespace) -> int:
         return 0
     cur = load_raw().get("banner") or {}
     banner = {
-        "text": args.text or cur.get("text"),
+        "text": "" if args.no_text else (args.text or cur.get("text") or ""),
         "url": args.url or cur.get("url"),
     }
-    if not banner["text"] or not banner["url"]:
-        print("[!] --text 와 --url 이 필요하다", file=sys.stderr)
+    if not banner["url"]:
+        print("[!] --url 이 필요하다", file=sys.stderr)
         return 1
     save(entries, banner=banner)
-    print(f"[+] 띠: {banner['text']} → {banner['url']}")
+    print(f"[+] 띠: {banner['text'] or '(문구 없음)'} → {banner['url']}")
     return 0
 
 
@@ -240,6 +245,8 @@ def main() -> int:
     p_cd.add_argument("--url", help="누르면 갈 주소")
     p_cd.add_argument("--image", help="저장소 기준 경로 (예: assets/img/review/foo.webp)")
     p_cd.add_argument("--date", help="카드에 보일 날짜 표기 (예: 11월 30일)")
+    p_cd.add_argument("--heading", help="큰 카드 위 제목 (예: 방금 본 영상에 나온 제품이에요)")
+    p_cd.add_argument("--badge", help="큰 카드 배지 (예: 협찬 제품). 기본은 '진행 중'")
     p_cd.add_argument("--label", help="관리용 이름")
     p_cd.add_argument("--featured", action="store_true", help="맨 위 큰 카드로")
     p_cd.add_argument("--not-featured", dest="not_featured", action="store_true")
@@ -248,6 +255,8 @@ def main() -> int:
     p_bn = sub.add_parser("banner", help="맨 위 크리에이터샵 띠 문구·주소")
     p_bn.add_argument("--text", help="띠에 보일 한 줄 (예: 지금은 크리스마스 기획전)")
     p_bn.add_argument("--url", help="띠를 누르면 갈 주소")
+    p_bn.add_argument("--no-text", dest="no_text", action="store_true",
+                      help="샵 카드는 두고 기획전 문구 줄만 지우기")
     p_bn.add_argument("--off", action="store_true", help="띠 숨기기")
     p_bn.set_defaults(func=cmd_banner)
 

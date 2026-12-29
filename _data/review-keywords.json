@@ -2,14 +2,25 @@
   "_note": "tools/review_keyword.py가 관리한다. 평문 키워드는 두지 않고 정규화(NFC·공백제거·소문자) 후 SHA-256 해시만 남긴다. 손으로 고치지 말 것.",
   "entries": [
     {
+      "id": "boncover-frost",
+      "label": "본커버 성에방지커버",
+      "url": "https://brand.naver.com/motorlife/products/9530621119",
+      "hashes": [],
+      "title": "본커버 성에방지커버",
+      "image": "assets/img/review/boncover-frost.webp",
+      "date": "네이버 브랜드스토어에서 보기",
+      "heading": "방금 본 영상에 나온 제품이에요",
+      "badge": "협찬 제품",
+      "featured": true
+    },
+    {
       "id": "col-christmas",
       "label": "오늘 밤 주문하면 내일 아침 크리스마스",
       "url": "https://cshop.naver.com/riririb_shop?c=1021506704690592",
       "hashes": [],
       "title": "오늘 밤 주문하면 내일 아침 크리스마스",
       "image": "assets/img/review/col-christmas.webp",
-      "date": "상품 15개",
-      "featured": true
+      "date": "상품 15개"
     },
     {
       "id": "col-winter",
@@ -58,7 +69,7 @@
     }
   ],
   "banner": {
-    "text": "지금은 크리스마스 기획전",
+    "text": "",
     "url": "https://cshop.naver.com/riririb_shop"
   }
 }

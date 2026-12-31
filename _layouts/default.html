@@ -6,7 +6,8 @@
 {% assign name = site.title %}{% if page.kind == 'post' or page.collection == 'posts' or page.dev %}{% assign name = '리리립 개발 기록' %}{% endif %}
 <title>{% if page.kind == 'home' %}{{ page.title | escape }}{% else %}{{ page.title | escape }} | {{ name }}{% endif %}</title>
 {% seo title=false %}
-{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+{% if page.ld %}<script type="application/ld+json">{{ page.ld }}</script>
+{% endif %}{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign name = site.title %}{% if page.kind == 'post' or page.collection == 'posts' or page.dev %}{% assign name = '리리립 개발 기록' %}{% endif %}
+<title>{% if page.kind == 'home' %}{{ page.title | escape }}{% else %}{{ page.title | escape }} | {{ name }}{% endif %}</title>
+{% seo title=false %}
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+<link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="리리립 개발 기록">
+{% capture v %}?v={{ site.time | date: '%s' }}{% endcapture %}
+<link rel="stylesheet" href="/assets/travel/style.css{{ v }}">
+{% unless page.kind == 'home' %}<link rel="stylesheet" href="/assets/travel/page.css{{ v }}">
+{% endunless %}<link rel="stylesheet" href="/assets/site.css{{ v }}">
+{% if jekyll.environment == 'production' %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1839753890981526" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.id }}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', '{{ site.analytics.google.id }}');</script>
+<script async data-goatcounter="https://{{ site.analytics.goatcounter.id }}.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+{% endif %}
+</head>
+<body class="{{ page.kind | default: 'page' }}">
+<div class="top" role="banner"><div>
+  <a class="name" href="/">내 연차로 어디 갈까</a>
+  <nav aria-label="메뉴"><a href="/fukuoka/">후쿠오카</a><a href="/okinawa/">오키나와</a><a href="/osaka/">오사카</a><a href="/#find">연차로 찾기</a></nav>
+</div></div>
+{{ content }}
+<div class="end" role="contentinfo"><div>
+  <nav aria-label="아래 메뉴"><a href="/about/">이 사이트에 대해</a><a href="/privacy/">개인정보처리방침</a><a href="/dev/">개발 기록</a><a href="/rss.xml">개발 기록 RSS</a></nav>
+  {%- comment -%} 사업자 정보: Meta 비즈니스 인증이 웹사이트에 법적 상호가 보이는지 확인한다. {%- endcomment -%}
+  <p>riririb · 상호 리온 · 사업자등록번호 791-04-03697 · <a href="/privacy.html">인스타그램 서비스 개인정보처리방침</a></p>
+</div></div>
+{% for s in page.scripts %}<script src="/assets/travel/{{ s }}{{ v }}"></script>
+{% endfor %}
+</body>
+</html>

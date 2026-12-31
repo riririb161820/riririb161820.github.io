@@ -1,7 +1,10 @@
 # The Site Configuration
 
-# Import the theme
-theme: jekyll-theme-chirpy
+# 테마를 쓰지 않는다. 틀은 _layouts/, 모양은 assets/site.css와 assets/travel/에 있다.
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
 
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
@@ -14,12 +17,12 @@ timezone: Asia/Seoul
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: riririb.log # the main title
+title: 내 연차로 어디 갈까 # the main title
 
-tagline: 문제 → 원인 → 해결을 기록하는 개발 블로그 # it will display as the subtitle
+tagline: 2027년 연휴 여행 # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  개발 작업에서 만난 문제와 원인, 해결 과정, 사용한 기술을 기록합니다.
+  쉬는 날에 맞춰 갈 곳과 날짜, 다녀온 사람이 쓴 돈을 정리합니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -97,57 +100,9 @@ theme_mode: # [light | dark]
 # e.g. 'https://cdn.com'
 cdn:
 
-# the avatar on sidebar, support local or CORS resources
-avatar: /assets/img/avatar.png
-
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: # string, local or CORS resources
-
-# boolean type, the global switch for TOC in posts.
-toc: true
-
-comments:
-  # Global switch for the post-comment system. Keeping it empty means disabled.
-  provider: # [disqus | utterances | giscus]
-  # The provider options are as follows:
-  disqus:
-    shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
-  # utterances settings › https://utteranc.es/
-  utterances:
-    repo: # <gh-username>/<repo>
-    issue_term: # < url | pathname | title | ...>
-  # Giscus options › https://giscus.app
-  giscus:
-    repo: # <gh-username>/<repo>
-    repo_id:
-    category:
-    category_id:
-    mapping: # optional, default to 'pathname'
-    strict: # optional, default to '0'
-    input_position: # optional, default to 'bottom'
-    lang: # optional, default to the value of `site.lang`
-    reactions_enabled: # optional, default to the value of `1`
-
-# Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
-assets:
-  self_host:
-    enabled: # boolean, keep empty means false
-    # specify the Jekyll environment, empty means both
-    # only works if `assets.self_host.enabled` is 'true'
-    env: # [development | production]
-
-pwa:
-  enabled: true # The option for PWA feature (installable)
-  cache:
-    enabled: true # The option for PWA offline cache
-    # Paths defined here will be excluded from the PWA cache.
-    # Usually its value is the `baseurl` of another website that
-    # shares the same domain name as the current website.
-    deny_paths:
-      # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
-
-paginate: 10
+social_preview_image: /assets/travel/img/cover.jpg
 
 # The base URL of your site
 baseurl: ""
@@ -163,8 +118,7 @@ kramdown:
     span:
       line_numbers: false
     block:
-      line_numbers: true
-      start_line: 1
+      line_numbers: false
 
 collections:
   tabs:
@@ -177,8 +131,7 @@ defaults:
       type: posts
     values:
       layout: post
-      comments: true # Enable comments in posts.
-      toc: true # Display TOC column in posts.
+      kind: page
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
@@ -192,6 +145,10 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+  - scope:
+      path: "travel"
+    values:
+      layout: default
   # 블로그 글이 아닌 정적 파일은 사이트맵에서 뺀다(파일 자체는 그대로 배포).
   # privacy.html은 인스타 DM 봇용 방침, naver*.html은 서치어드바이저 소유확인 파일.
   - scope:
@@ -225,12 +182,3 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
-
-jekyll-archives:
-  enabled: [categories, tags]
-  layouts:
-    category: category
-    tag: tag
-  permalinks:
-    tag: /tags/:name/
-    category: /categories/:name/

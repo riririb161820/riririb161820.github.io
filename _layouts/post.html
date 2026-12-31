@@ -1,0 +1,13 @@
+---
+layout: default
+kind: post
+---
+<main class="text">
+<p class="from"><a href="/dev/">개발 기록</a></p>
+<h1>{{ page.title }}</h1>
+<p class="date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>{% if page.last_modified_at %}{% assign m = page.last_modified_at | date: '%Y년 %-m월 %-d일' %}, 고침 {{ m }}{% endif %}</p>
+{% if page.image %}<img class="lead-img" src="{{ page.image.path | default: page.image }}" alt="{{ page.image.alt | escape }}" width="1216" height="640">{% endif %}
+{{ content }}
+<p class="date">이 글은 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 조건으로 쓸 수 있습니다.</p>
+<nav class="near" aria-label="앞뒤 글">{% if page.previous %}<a href="{{ page.previous.url }}"><small>이전 글</small>{{ page.previous.title }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url }}"><small>다음 글</small>{{ page.next.title }}</a>{% endif %}</nav>
+</main>

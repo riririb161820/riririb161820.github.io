@@ -4,9 +4,9 @@ icon: fas fa-shield-halved
 order: 5
 ---
 
-본 개인정보처리방침은 기술 블로그 **riririb.log**(`https://riririb.com`, 이하 "블로그")에 적용됩니다. 기존 주소 `https://riririb161820.github.io`는 현재 주소로 자동 연결됩니다.
+본 개인정보처리방침은 여행 사이트 **내 연차로 어디 갈까**(`https://riririb.com`, 이하 "블로그")에 적용됩니다. 기존 주소 `https://riririb161820.github.io`는 현재 주소로 자동 연결됩니다.
 
-최종 업데이트: 2026-10-27
+최종 업데이트: 2026-12-31
 
 ## 1. 수집하는 정보
 
@@ -14,6 +14,8 @@ order: 5
 
 - **Google Analytics 4** — 페이지 조회수, 유입 경로, 브라우저·기기 유형 등 비식별 통계. 쿠키를 사용합니다. ([Google 개인정보처리방침](https://policies.google.com/privacy))
 - **GoatCounter** — 쿠키 없이 동작하는 경량 방문자 카운터. ([GoatCounter Privacy](https://www.goatcounter.com/help/privacy))
+
+여행지 찾기에 넣는 연차 수와 예산은 방문자의 기기에서만 계산하고, 저장하거나 보내지 않습니다.
 
 ## 2. 쿠키(Cookie)
 

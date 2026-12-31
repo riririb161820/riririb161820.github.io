@@ -7,9 +7,9 @@ permalink: /rss.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ site.title | xml_escape }}</title>
-    <link>{{ '/' | absolute_url }}</link>
-    <description>{{ site.description | strip_newlines | strip | xml_escape }}</description>
+    <title>리리립 개발 기록</title>
+    <link>{{ '/dev/' | absolute_url }}</link>
+    <description>개발 작업에서 만난 문제와 원인, 해결 과정을 적은 글.</description>
     <language>ko-KR</language>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <atom:link href="{{ '/rss.xml' | absolute_url }}" rel="self" type="application/rss+xml" />

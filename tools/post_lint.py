@@ -153,7 +153,7 @@ def site_index() -> dict:
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", p.stem)
         posts[slug] = p
     permalinks = set()
-    for p in list(ROOT.glob("_tabs/*.md")) + list(ROOT.glob("redirects/*.html")) + list(ROOT.glob("*.md")) + list(ROOT.glob("*.html")):
+    for p in list(ROOT.glob("_tabs/*.md")) + list(ROOT.glob("redirects/*.html")) + list(ROOT.glob("travel/*.html")) + list(ROOT.glob("*.md")) + list(ROOT.glob("*.html")):
         try:
             head = p.read_text(encoding="utf-8")[:2000]
         except Exception:

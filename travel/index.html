@@ -4,68 +4,56 @@ title: "내 연차로 어디 갈까: 2027년 연휴 여행"
 description: "설날, 발렌타인데이, 3·1절, 화이트데이부터 성탄절까지. 2027년 쉬는 날에 맞춘 여행 날짜와 갈 곳, 다녀온 사람의 경비."
 permalink: "/"
 kind: "home"
-scripts: ["engine.js","data.js","app.js","dates.js"]
+scripts: ["engine.js","data.js","guides.js","app.js","dates.js"]
 image: "/assets/travel/img/cover.jpg"
 seo: {"name":"내 연차로 어디 갈까"}
 ---
-<header class="cover">
-  <img src="/assets/travel/img/cover.jpg" srcset="/assets/travel/img/cover-small.jpg 1100w, /assets/travel/img/cover.jpg 2000w" sizes="100vw" alt="고우리섬에서 내려다본 고우리 대교와 바다" width="2000" height="1333" fetchpriority="high">
-  <div><h1>내 연차로<br>어디 갈까</h1>
-  <p class="intro">쉬는 날에 맞춰 갈 곳과, 다녀온 사람이 쓴 돈.</p></div>
-  <p class="credit">고우리 대교, <a href="https://commons.wikimedia.org/wiki/File:Kouri_Bridge_(15130568259).jpg" rel="noreferrer">Takuya ASADA</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noreferrer">CC BY 2.0</a>, 줄이고 일부만 보임</p>
-</header>
 <main>
-<!-- 때 시작: tools/pages_home.js가 채운다 -->
-<nav class="leaves" aria-label="때 고르기"><ul><li data-start="2027-01-01"><a href="#d0101"><i>1월</i><b>1</b><strong>신정</strong><span>3일 연차 없이</span></a></li><li data-start="2027-02-06"><a href="#d0207"><i>2월</i><b>7</b><strong>설날</strong><span>4일 연차 없이</span></a></li><li data-start="2027-02-13"><a href="#d0214"><i>2월</i><b>14</b><strong>발렌타인데이</strong><span>2일 연차 없이</span></a></li><li data-start="2027-02-27"><a href="#d0301"><i>3월</i><b>1</b><strong>3·1절</strong><span>3일 연차 없이</span></a></li><li data-start="2027-03-13"><a href="#d0314"><i>3월</i><b>14</b><strong>화이트데이</strong><span>2일 연차 없이</span></a></li><li data-start="2027-05-01"><a href="#d0501"><i>5월</i><b>1</b><strong>노동절</strong><span>3일 연차 없이</span></a></li><li data-start="2027-05-01"><a href="#d0505"><i>5월</i><b>5</b><strong>어린이날</strong><span>5일 연차 1일</span></a></li><li data-start="2027-05-13"><a href="#d0513"><i>5월</i><b>13</b><strong>부처님오신날</strong><span>4일 연차 1일</span></a></li><li data-start="2027-07-17"><a href="#d0717"><i>7월</i><b>17</b><strong>제헌절</strong><span>3일 연차 없이</span></a></li><li data-start="2027-08-14"><a href="#d0815"><i>8월</i><b>15</b><strong>광복절</strong><span>3일 연차 없이</span></a></li><li data-start="2027-09-14"><a href="#d0915"><i>9월</i><b>15</b><strong>추석</strong><span>3일 연차 없이</span></a></li><li data-start="2027-10-02"><a href="#d1003"><i>10월</i><b>3</b><strong>개천절</strong><span>3일 연차 없이</span></a></li><li data-start="2027-10-09"><a href="#d1009"><i>10월</i><b>9</b><strong>한글날</strong><span>3일 연차 없이</span></a></li><li data-start="2027-12-25"><a href="#d1225"><i>12월</i><b>25</b><strong>성탄절</strong><span>3일 연차 없이</span></a></li></ul></nav>
-<section id="next" data-last="2027-03-12"><h2>다가오는 때</h2><div class="cards">
-<article class="card occ" id="d0207"><figure><img src="/assets/travel/img/okinawa-sakura-motobu.jpg" alt="1월의 모토부 야에다케 벚꽃" srcset="/assets/travel/img/okinawa-sakura-motobu-small.jpg 760w, /assets/travel/img/okinawa-sakura-motobu.jpg 1280w" sizes="(max-width: 780px) 100vw, 760px" width="1280" height="853" loading="lazy"><figcaption>1월의 모토부 야에다케 벚꽃. 사진: <a href="https://commons.wikimedia.org/wiki/File:Sakura_at_Mount_Yae_202301_01.jpg" rel="noreferrer">Kugel~commonswiki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기만 줄임</figcaption></figure><h3>설날 <small>2/7(일)</small></h3><ul><li data-start="2027-02-06"><b>4일</b> 2/6(토)~2/9(화) <span>연차 없이</span></li><li data-start="2027-02-05"><b>5일</b> 2/5(금)~2/9(화) <span>연차 1일</span></li></ul><p>벚꽃 축제 마지막 이틀을 보는 오키나와, 나흘 코스로 도는 후쿠오카.</p><p class="go"><a href="/seollal-okinawa/" rel="noreferrer">설날 오키나와</a> · <a href="/seollal-fukuoka/" rel="noreferrer">설날 후쿠오카</a></p></article>
-<article class="card occ" id="d0214"><figure><img src="/assets/travel/img/osaka-umefeb.jpg" alt="2011년 2월 26일의 오사카성 매화숲과 천수각" srcset="/assets/travel/img/osaka-umefeb-small.jpg 760w, /assets/travel/img/osaka-umefeb.jpg 1280w" sizes="(max-width: 780px) 100vw, 760px" width="1280" height="853" loading="lazy"><figcaption>2011년 2월 26일의 오사카성 매화숲과 천수각. 사진: <a href="https://commons.wikimedia.org/wiki/File:Osaka_Castle,_Tenshu_(Keep)_-2_(February_2011)_-_panoramio.jpg" rel="noreferrer">ttshr1970</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>, 크기만 줄임</figcaption></figure><h3>발렌타인데이 <small>2/14(일)</small></h3><ul><li data-start="2027-02-13"><b>2일</b> 2/13(토)~2/14(일) <span>연차 없이</span></li><li data-start="2027-02-12"><b>3일</b> 2/12(금)~2/14(일) <span>연차 1일</span></li></ul><p>예년 같으면 매화가 많이 필 무렵. 오사카성 조명 행사와 우메다 초콜릿 행사가 14일까지입니다.</p><p class="go"><a href="/valentine-osaka/" rel="noreferrer">발렌타인데이 오사카</a></p></article>
-<article class="card occ" id="d0301"><figure><img src="/assets/travel/img/osaka-umemar.jpg" alt="2015년 3월 13일의 오사카성 매화숲과 천수각" srcset="/assets/travel/img/osaka-umemar-small.jpg 760w, /assets/travel/img/osaka-umemar.jpg 1280w" sizes="(max-width: 780px) 100vw, 760px" width="1280" height="800" loading="lazy"><figcaption>2015년 3월 13일의 오사카성 매화숲과 천수각. 사진: <a href="https://commons.wikimedia.org/wiki/File:Plum_Grove_in_Osaka_Castle_Park_in_201503_006.JPG" rel="noreferrer">Mc681</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h3>3·1절 <small>3/1(월)</small></h3><ul><li data-start="2027-02-27"><b>3일</b> 2/27(토)~3/1(월) <span>연차 없이</span></li><li data-start="2027-02-26"><b>4일</b> 2/26(금)~3/1(월) <span>연차 1일</span></li></ul><p>늦게 피는 매화와 우메다. 2월 28일은 오사카 마라톤입니다.</p><p class="go"><a href="/samil-osaka/" rel="noreferrer">3·1절 오사카</a></p></article>
-<article class="card occ" id="d0314"><figure><img src="/assets/travel/img/okinawa-kouri.jpg" alt="고우리 대교와 해변" width="1280" height="851" loading="lazy"><figcaption>고우리 대교와 해변. 사진: <a href="https://commons.wikimedia.org/wiki/File:Kouri_Bridge_and_the_beach_20191109a.jpg" rel="noreferrer">Solomon203</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기만 줄임</figcaption></figure><h3>화이트데이 <small>3/14(일)</small></h3><ul><li data-start="2027-03-13"><b>2일</b> 3/13(토)~3/14(일) <span>연차 없이</span></li><li data-start="2027-03-12"><b>3일</b> 3/12(금)~3/14(일) <span>연차 1일</span></li></ul><p>고래 철이 끝나가는 바다.</p><p class="go"><a href="/whiteday-okinawa/" rel="noreferrer">화이트데이 오키나와</a></p></article>
-</div></section>
-<section id="later" data-last="2027-12-24"><h2>2027년 연휴</h2><ul class="rows">
-<li class="occ" id="d0101"><h3>신정 <small>1/1(금)</small></h3><ul><li data-start="2027-01-01"><b>3일</b> 1/1(금)~1/3(일) <span>연차 없이</span></li><li data-start="2027-01-01"><b>4일</b> 1/1(금)~1/4(월) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0501"><h3>노동절 <small>5/1(토)</small></h3><ul><li data-start="2027-05-01"><b>3일</b> 5/1(토)~5/3(월) <span>연차 없이</span></li><li data-start="2027-05-01"><b>5일</b> 5/1(토)~5/5(수) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0505"><h3>어린이날 <small>5/5(수)</small></h3><ul><li data-start="2027-05-01"><b>5일</b> 5/1(토)~5/5(수) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0513"><h3>부처님오신날 <small>5/13(목)</small></h3><ul><li data-start="2027-05-13"><b>4일</b> 5/13(목)~5/16(일) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0717"><h3>제헌절 <small>7/17(토)</small></h3><ul><li data-start="2027-07-17"><b>3일</b> 7/17(토)~7/19(월) <span>연차 없이</span></li><li data-start="2027-07-16"><b>4일</b> 7/16(금)~7/19(월) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0815"><h3>광복절 <small>8/15(일)</small></h3><ul><li data-start="2027-08-14"><b>3일</b> 8/14(토)~8/16(월) <span>연차 없이</span></li><li data-start="2027-08-13"><b>4일</b> 8/13(금)~8/16(월) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d0915"><h3>추석 <small>9/15(수)</small></h3><ul><li data-start="2027-09-14"><b>3일</b> 9/14(화)~9/16(목) <span>연차 없이</span></li><li data-start="2027-09-11"><b>6일</b> 9/11(토)~9/16(목) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d1003"><h3>개천절 <small>10/3(일)</small></h3><ul><li data-start="2027-10-02"><b>3일</b> 10/2(토)~10/4(월) <span>연차 없이</span></li><li data-start="2027-10-01"><b>4일</b> 10/1(금)~10/4(월) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d1009"><h3>한글날 <small>10/9(토)</small></h3><ul><li data-start="2027-10-09"><b>3일</b> 10/9(토)~10/11(월) <span>연차 없이</span></li><li data-start="2027-10-08"><b>4일</b> 10/8(금)~10/11(월) <span>연차 1일</span></li></ul></li>
-<li class="occ" id="d1225"><h3>성탄절 <small>12/25(토)</small></h3><ul><li data-start="2027-12-25"><b>3일</b> 12/25(토)~12/27(월) <span>연차 없이</span></li><li data-start="2027-12-24"><b>4일</b> 12/24(금)~12/27(월) <span>연차 1일</span></li></ul></li>
-</ul></section>
-<section id="cities"><p>때마다 날씨와 갈 곳: <a href="/fukuoka/" rel="noreferrer">후쿠오카</a> · <a href="/okinawa/" rel="noreferrer">오키나와</a> · <a href="/osaka/" rel="noreferrer">오사카</a></p></section>
-<!-- 때 끝 -->
-<section id="find"><h2>연차 수로 찾기</h2>
-  <form id="form" novalidate>
-    <div class="field"><label for="leave">쓸 연차</label><span class="box"><input id="leave" inputmode="numeric" autocomplete="off" value="2" aria-describedby="leave-msg"><i>일</i></span><p class="msg" id="leave-msg"></p></div>
-    <div class="field"><label for="month">떠날 달</label><span class="box"><select id="month"><option value="0">언제든</option></select></span></div>
-    <div class="field"><label for="budget">1인 예산 <small>선택</small></label><span class="box"><input id="budget" inputmode="numeric" autocomplete="off" placeholder="100" aria-describedby="budget-msg"><i>만원</i></span><p class="msg" id="budget-msg"></p></div>
-  </form>
-<div class="tool">
-  <section aria-labelledby="h-dates">
-    <h2 id="h-dates">2027년, 이때 쉬세요</h2>
+<section id="find">
+  <form id="form" class="ask" novalidate><div class="wrap">
+    <h1>내 연차 <span class="step"><button type="button" id="less" aria-label="연차 하루 줄이기"></button><output id="leave">2</output>일<button type="button" id="add" aria-label="연차 하루 늘리기"></button></span>로<br>어디 갈까</h1>
+    <div class="opts">
+      <p><label for="month">떠날 달</label><span class="box"><select id="month"><option value="0">언제든</option></select></span></p>
+      <p><label for="budget">1인 예산 <small>선택</small></label><span class="box"><input id="budget" inputmode="numeric" autocomplete="off" placeholder="100" aria-describedby="budget-msg"><i>만원</i></span></p>
+      <p class="msg" id="budget-msg" role="status"></p>
+    </div>
     <p id="notice" class="notice" role="status"></p>
-    <div id="trips" role="radiogroup" aria-labelledby="h-dates"></div>
-  </section>
-  <section aria-labelledby="h-places">
-    <h2 id="h-places">그때 가기 좋은 곳</h2>
-    <p id="places-note" class="lead" aria-live="polite"></p>
-    <div id="places"></div>
-  </section>
-</div>
+    <div id="trips" class="leaves" role="radiogroup" aria-label="쉬는 날짜 고르기"></div>
+  </div></form>
+  <div class="wrap result" id="result" aria-live="polite"></div>
+  <noscript><p class="wrap none">연차로 찾기는 자바스크립트를 켜야 움직입니다. <a href="#days">연휴별 날짜와 글</a>은 그대로 볼 수 있어요.</p></noscript>
 </section>
+<!-- 때 시작: tools/pages_home.js가 채운다 -->
+<section id="days"><div class="wrap"><h2>연휴별</h2><template data-from="2027-12-25"><p>2027년 연휴에 새로 떠날 날짜는 모두 지났어요. 2028년 날짜는 아직 없습니다.</p></template><ul class="year" data-last="2027-12-24">
+<li class="occ" id="d0101"><h3>신정 <small>1/1(금)</small></h3><ul class="stay"><li data-start="2027-01-01"><b>3일</b> 1/1(금)~1/3(일) <span>연차 없이</span></li><li data-start="2027-01-01"><b>4일</b> 1/1(금)~1/4(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-01-01">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ has" id="d0207"><h3>설날 <small>2/7(일)</small></h3><ul class="stay"><li data-start="2027-02-06"><b>4일</b> 2/6(토)~2/9(화) <span>연차 없이</span></li><li data-start="2027-02-05"><b>5일</b> 2/5(금)~2/9(화) <span>연차 1일</span></li></ul><div class="to"><article><figure><img src="/assets/travel/img/okinawa-sakura-nago.jpg" alt="2월의 나고 난구스쿠 공원 벚꽃" width="1280" height="853" loading="lazy"><figcaption>2월의 나고 난구스쿠 공원 벚꽃. 사진: <a href="https://commons.wikimedia.org/wiki/File:Sakura_at_Nangusuku_Park_202102_01.jpg" rel="noreferrer">Kugel~commonswiki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h4><a href="/seollal-okinawa/" rel="noreferrer">설날 오키나와, 벚꽃 보는 3박 4일</a></h4></article><article><figure><img src="/assets/travel/img/fukuoka-nakasu.jpg" alt="12월의 하카타강, 오른쪽이 나카스" width="1200" height="900" loading="lazy"><figcaption>12월의 하카타강, 오른쪽이 나카스. 사진: <a href="https://commons.wikimedia.org/wiki/File:Hakata_River_Meiji_Bridge_view_upstream_from_Hakata-%C5%8Dhashi_Bridge_kawabata_Nakasu_Hakata-ku_Fukuoka_City_20221215.jpg" rel="noreferrer">Hirho</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h4><a href="/seollal-fukuoka/" rel="noreferrer">설날 후쿠오카, 매화 보는 3박 4일</a></h4></article></div></li>
+<li class="occ has" id="d0214"><h3>발렌타인데이 <small>2/14(일)</small></h3><ul class="stay"><li data-start="2027-02-13"><b>2일</b> 2/13(토)~2/14(일) <span>연차 없이</span></li><li data-start="2027-02-12"><b>3일</b> 2/12(금)~2/14(일) <span>연차 1일</span></li></ul><div class="to"><article><figure><img src="/assets/travel/img/osaka-umeda.jpg" alt="우메다 스카이빌딩" width="1280" height="853" loading="lazy"><figcaption>우메다 스카이빌딩. 사진: <a href="https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building_from_Grand_Green_Osaka_20250831.jpg" rel="noreferrer">掬茶</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h4><a href="/valentine-osaka/" rel="noreferrer">발렌타인데이 오사카, 매화와 야경</a></h4></article></div></li>
+<li class="occ has" id="d0301"><h3>3·1절 <small>3/1(월)</small></h3><ul class="stay"><li data-start="2027-02-27"><b>3일</b> 2/27(토)~3/1(월) <span>연차 없이</span></li><li data-start="2027-02-26"><b>4일</b> 2/26(금)~3/1(월) <span>연차 1일</span></li></ul><div class="to"><article><figure><img src="/assets/travel/img/osaka-umemar.jpg" alt="2015년 3월 13일의 오사카성 매화숲과 천수각" srcset="/assets/travel/img/osaka-umemar-small.jpg 760w, /assets/travel/img/osaka-umemar.jpg 1280w" sizes="(max-width: 780px) 100vw, 760px" width="1280" height="800" loading="lazy"><figcaption>2015년 3월 13일의 오사카성 매화숲과 천수각. 사진: <a href="https://commons.wikimedia.org/wiki/File:Plum_Grove_in_Osaka_Castle_Park_in_201503_006.JPG" rel="noreferrer">Mc681</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h4><a href="/samil-osaka/" rel="noreferrer">3·1절 오사카, 연차 없이 2박 3일</a></h4></article></div></li>
+<li class="occ has" id="d0314"><h3>화이트데이 <small>3/14(일)</small></h3><ul class="stay"><li data-start="2027-03-13"><b>2일</b> 3/13(토)~3/14(일) <span>연차 없이</span></li><li data-start="2027-03-12"><b>3일</b> 3/12(금)~3/14(일) <span>연차 1일</span></li></ul><div class="to"><article><figure><img src="/assets/travel/img/okinawa-kouri.jpg" alt="고우리 대교와 해변" width="1280" height="851" loading="lazy"><figcaption>고우리 대교와 해변. 사진: <a href="https://commons.wikimedia.org/wiki/File:Kouri_Bridge_and_the_beach_20191109a.jpg" rel="noreferrer">Solomon203</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h4><a href="/whiteday-okinawa/" rel="noreferrer">화이트데이 오키나와</a></h4></article></div></li>
+<li class="occ" id="d0501"><h3>노동절 <small>5/1(토)</small></h3><ul class="stay"><li data-start="2027-05-01"><b>3일</b> 5/1(토)~5/3(월) <span>연차 없이</span></li><li data-start="2027-05-01"><b>5일</b> 5/1(토)~5/5(수) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-05-01">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d0505"><h3>어린이날 <small>5/5(수)</small></h3><ul class="stay"><li data-start="2027-05-01"><b>5일</b> 5/1(토)~5/5(수) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-05-05">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d0513"><h3>부처님오신날 <small>5/13(목)</small></h3><ul class="stay"><li data-start="2027-05-13"><b>4일</b> 5/13(목)~5/16(일) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-05-13">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d0717"><h3>제헌절 <small>7/17(토)</small></h3><ul class="stay"><li data-start="2027-07-17"><b>3일</b> 7/17(토)~7/19(월) <span>연차 없이</span></li><li data-start="2027-07-16"><b>4일</b> 7/16(금)~7/19(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-07-17">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d0815"><h3>광복절 <small>8/15(일)</small></h3><ul class="stay"><li data-start="2027-08-14"><b>3일</b> 8/14(토)~8/16(월) <span>연차 없이</span></li><li data-start="2027-08-13"><b>4일</b> 8/13(금)~8/16(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-08-15">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d0915"><h3>추석 <small>9/15(수)</small></h3><ul class="stay"><li data-start="2027-09-14"><b>3일</b> 9/14(화)~9/16(목) <span>연차 없이</span></li><li data-start="2027-09-11"><b>6일</b> 9/11(토)~9/16(목) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-09-15">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d1003"><h3>개천절 <small>10/3(일)</small></h3><ul class="stay"><li data-start="2027-10-02"><b>3일</b> 10/2(토)~10/4(월) <span>연차 없이</span></li><li data-start="2027-10-01"><b>4일</b> 10/1(금)~10/4(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-10-03">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d1009"><h3>한글날 <small>10/9(토)</small></h3><ul class="stay"><li data-start="2027-10-09"><b>3일</b> 10/9(토)~10/11(월) <span>연차 없이</span></li><li data-start="2027-10-08"><b>4일</b> 10/8(금)~10/11(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-10-09">이 날짜로 갈 곳 찾기</a></div></li>
+<li class="occ" id="d1225"><h3>성탄절 <small>12/25(토)</small></h3><ul class="stay"><li data-start="2027-12-25"><b>3일</b> 12/25(토)~12/27(월) <span>연차 없이</span></li><li data-start="2027-12-24"><b>4일</b> 12/24(금)~12/27(월) <span>연차 1일</span></li></ul><div class="to"><a class="pick" href="#find" data-anchor="2027-12-25">이 날짜로 갈 곳 찾기</a></div></li>
+</ul></div></section>
+<section id="cities"><div class="wrap"><h2>도시별</h2><div class="trio">
+<article><figure><img src="/assets/travel/img/cover.jpg" alt="고우리섬에서 내려다본 고우리 대교" width="2000" height="1333" loading="lazy"><figcaption>고우리섬에서 내려다본 고우리 대교. 사진: <a href="https://commons.wikimedia.org/wiki/File:Kouri_Bridge_(15130568259).jpg" rel="noreferrer">Takuya ASADA</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noreferrer">CC BY 2.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h3><a href="/okinawa/" rel="noreferrer">오키나와</a></h3><p>인천에서 비행 약 2시간</p><p>1인 3박 4일에 <b>509,000원</b><br><small><a href="https://www.youtube.com/watch?v=2hVRvWHorxg" rel="noreferrer">수미</a>, 2025년 영상. 특가 항공권, 쇼핑 제외</small></p></article>
+<article><figure><img src="/assets/travel/img/fukuoka-momochi.jpg" alt="모모치 해변과 후쿠오카 타워" width="1200" height="900" loading="lazy"><figcaption>모모치 해변과 후쿠오카 타워. 사진: <a href="https://commons.wikimedia.org/wiki/File:Beach_of_Seaside_Momochi_Seaside_Park_3.jpg" rel="noreferrer">そらみみ</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h3><a href="/fukuoka/" rel="noreferrer">후쿠오카</a></h3><p>인천에서 직항 1시간 20분~1시간 35분</p><p>1인 2박 3일에 <b>380,720원</b><br><small><a href="https://www.youtube.com/watch?v=SW2xxsOUyNY" rel="noreferrer">우연로그</a>, 2025년 영상. 대구 출발, 쇼핑 포함</small></p></article>
+<article><figure><img src="/assets/travel/img/osaka-castle.jpg" alt="오사카성 천수각과 돌담" width="1280" height="960" loading="lazy"><figcaption>오사카성 천수각과 돌담. 사진: <a href="https://commons.wikimedia.org/wiki/File:Osaka_castle_11.jpg" rel="noreferrer">Syced</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0</a>, 크기를 줄이고 일부만 보임</figcaption></figure><h3><a href="/osaka/" rel="noreferrer">오사카</a></h3><p>인천에서 직항 1시간 45분~2시간 10분</p><p>1인 2박 3일에 <b>547,800원</b><br><small><a href="https://www.youtube.com/watch?v=wRVO2_OsvVQ" rel="noreferrer">여행혜연</a>, 2025년 영상. 교토에서 하룻밤, 기념품 포함</small></p></article>
+</div></div></section>
+<!-- 때 끝 -->
 </main>
-<footer>
-  <h2>숫자의 출처</h2>
+<footer><div class="wrap"><details><summary>날짜, 날씨, 경비는 어디서 왔나</summary>
   <ul>
     <li><b>공휴일</b> <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027" rel="noreferrer">한국천문연구원 2027년 달력자료</a>. 회사마다 쉬는 날이 다를 수 있습니다.</li>
     <li><b>날씨</b> <a href="https://worldweather.wmo.int" rel="noreferrer">WMO World Weather Information Service</a>의 월평균입니다. 일기예보가 아닙니다.</li>
-    <li><b>추천 순서</b> 낮 최고기온이 18~30도에서 벗어난 도수에 비 온 날의 절반을 더해, 작은 곳부터 보여 줍니다. 저희가 정한 기준입니다. 도시마다 비 온 날을 세는 기준이 달라 비교는 참고만 하세요.</li>
-    <li><b>비행시간</b> 「약」이 붙은 값은 인천공항까지의 직선거리를 시속 800km로 나누고 30분을 더한 추정값입니다. 「직항」은 2026년 12월 31일 구글 항공편 검색에 나온 시간입니다.</li>
+    <li><b>고르는 기준</b> 그달 평균 낮 최고기온이 10~30도이고 비 온 날이 13일 이하인 도시만 보여 줍니다. 쉬는 날이 짧으면 먼 도시는 뺍니다. 홍콩, 마카오, 다낭, 나트랑, 하노이, 치앙마이는 4일부터, 방콕, 푸껫, 싱가포르, 코타키나발루, 발리는 5일부터 나옵니다. 글이 있는 도시를 먼저 놓고, 나머지는 낮 기온이 18~30도에 가깝고 비 온 날이 적은 순서입니다. 그 연휴에 맞춰 쓴 글은 날씨와 상관없이 보여 줍니다. 저희가 정한 기준이고, 도시마다 비 온 날을 세는 기준이 달라 비교는 참고만 하세요.</li>
+    <li><b>비행시간</b> 「약」이 붙은 값은 인천공항까지의 직선거리를 시속 800km로 나누고 30분을 더해 30분 단위로 맞춘 추정값입니다. 「직항」은 2026년 12월 31일 구글 항공편 검색에 나온 시간입니다.</li>
     <li><b>경비</b> 유튜버가 영상에서 공개한 금액입니다. 모두 2025년에 올라온 영상이고 쇼핑을 넣었는지, 어디서 떠났는지가 서로 다릅니다. 연휴에는 항공권과 숙소가 다를 수 있습니다.</li>
     <li><b>사진</b> 위키미디어 공용. 사진마다 찍은 사람과 이용 조건을 적었습니다.</li>
-  </ul>
-  <p><a href="/about/">이 사이트에 대해</a></p>
+  </ul></details></div>
 </footer>

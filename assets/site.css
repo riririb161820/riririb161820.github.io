@@ -1,19 +1,19 @@
 /* 모든 쪽의 머리말과 꼬리말, 개발 글. 색과 글꼴은 travel/style.css를 따른다. */
-.top { position: relative; z-index: 2; background: var(--stamp); } .top > div, .end > div { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.top { background: #fff; border-bottom: 1px solid var(--line); } .home .top { background: var(--stamp); border-bottom-color: var(--ink); } .top > div, .end > div { max-width: 1320px; margin: 0 auto; padding: 0 var(--edge); }
 .top > div { display: flex; align-items: center; gap: 4px 28px; } .top .name { margin-right: auto; padding: 14px 0; color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .top nav { display: flex; gap: 22px; } .top nav a { padding: 14px 0; color: var(--ink); font-size: 15px; text-decoration: none; white-space: nowrap; } .top a:hover, .end a:hover { text-decoration: underline; }
 .page .top nav, .page .end nav, .page .near { max-width: none; margin: 0; padding: 0; font-weight: 400; }
 .end { margin-top: 64px; padding: 28px 0 40px; background: #0d3b48; color: #c8dbe0; font-size: 14px; } .end a, .page .end a { color: #fff; } .end nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } .end p { margin: 14px 0 0; }
-.home footer { margin-bottom: 0; padding-bottom: 0; }
-.page main.text { max-width: 760px; padding-top: 32px; font-size: 17px; line-height: 1.75; }
-.text h1 { margin: 0 0 12px; font-size: clamp(27px, 5vw, 38px); line-height: 1.3; } .text h2 { margin: 52px 0 12px; font-size: 25px; line-height: 1.35; } .text h3 { margin: 36px 0 8px; font-size: 20px; } .text h4 { margin: 28px 0 6px; font-size: 17px; }
-.text img { max-width: 100%; height: auto; border-radius: 6px; } .text .lead-img { display: block; width: 100%; margin: 20px 0 32px; } .from, .date { margin: 0 0 8px; font-size: 15px; color: var(--sub); }
+.home footer { padding-bottom: 0; }
+.page main.text { max-width: 840px; margin: 0 auto; padding: 32px var(--edge) 0; font-size: 17px; line-height: 1.75; }
+.text p { margin: 1em 0; } .text h1 { margin: 0 0 12px; font-size: clamp(27px, 5vw, 38px); line-height: 1.3; } .text h2 { margin: 52px 0 12px; font-size: 25px; line-height: 1.35; } .text h3 { margin: 36px 0 8px; font-size: 20px; } .text h4 { margin: 28px 0 6px; font-size: 17px; }
+.text img { max-width: 100%; height: auto; border-radius: 6px; } .text .lead-img { display: block; width: 100%; margin: 20px 0 32px; } .text .from, .text .date { margin: 0 0 8px; font-size: 15px; color: var(--sub); }
 .text li { margin-bottom: 6px; } .text a, .text code { overflow-wrap: anywhere; }
 .text code { padding: 2px 5px; background: #dde9ed; border-radius: 3px; font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .text pre { overflow-x: auto; margin: 18px 0; padding: 16px; background: #10262e; color: #e3edf0; border-radius: 6px; font-size: 15px; line-height: 1.6; } .text pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; }
 .text pre .c, .text pre .c1, .text pre .cm { color: #8fa9b2; } .text pre .s, .text pre .s1, .text pre .s2, .text pre .na { color: #ffd84a; } .text pre .k, .text pre .nt, .text pre .kd, .text pre .o { color: #7fd1e0; } .text pre .m, .text pre .mi, .text pre .no { color: #ffab8a; }
 .text table { display: block; overflow-x: auto; margin: 20px 0; border-collapse: collapse; font-size: 15px; } .text th, .text td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 90px; } .text th { background: #dde9ed; }
-.text blockquote { margin: 22px 0; padding: 14px 18px; background: #fff; border-radius: 6px; } .text blockquote > :first-child { margin-top: 0; } .text blockquote > :last-child { margin-bottom: 0; } .text blockquote.prompt-warning, .text blockquote.prompt-danger { background: #ffe9a3; }
+.text blockquote { margin: 22px 0; padding: 14px 18px; background: var(--soft); border-radius: 6px; } .text blockquote > :first-child { margin-top: 0; } .text blockquote > :last-child { margin-bottom: 0; } .text blockquote.prompt-warning, .text blockquote.prompt-danger { background: #ffe9a3; }
 .text hr { margin: 40px 0; border: 0; border-top: 1px solid var(--line); }
 .posts { margin: 24px 0 0; padding: 0; list-style: none; } .text .posts li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; margin: 0; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.5; } .posts time { color: var(--sub); font-size: 15px; }
 .near { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px !important; line-height: 1.5; } .near small { display: block; color: var(--sub); }

@@ -84,6 +84,19 @@
     return { month, main: ranked.filter(r => !split || r.place.minDays > 2), near: split ? ranked.filter(r => r.place.minDays === 2) : [] };
   }
 
+  // 낮 평균 최고기온 10~30도, 비 온 날 13일 이하일 때만 권한다.
+  const suits = ({ max, days }) => max !== null && days !== null && max >= 10 && max <= 30 && days <= 13;
+
+  // 그 날짜에 쓴 글이 있는 도시를 먼저, 그다음 글이 있고 날씨가 맞는 도시, 나머지는 날씨가 맞는 순서로 고른다.
+  function pickPlaces(places, trip, articles) {
+    const month = mainMonth(trip), hit = articles.filter(x => trip.start <= x.anchor && x.anchor <= trip.end);
+    const fit = places.filter(p => p.minDays <= trip.length).map(place => ({ place, weather: place.months[month - 1] }));
+    const good = fit.filter(r => suits(r.weather)).sort((a, b) => weatherScore(a.weather) - weatherScore(b.weather));
+    const lead = hit.map(article => ({ ...fit.find(r => r.place.id === article.city), article })).filter(r => r.place);
+    const guides = [...lead, ...good.filter(r => r.place.cost && !hit.some(x => x.city === r.place.id))];
+    return { month, guides, others: good.filter(r => !r.place.cost), left: fit.filter(r => !suits(r.weather) && !lead.some(x => x.place === r.place)).length };
+  }
+
   const budgetVerdict = (won, budgetWon) => !won || !budgetWon ? null : won <= budgetWon ? 'ok' : 'over';
 
   function parseWhole(text, min, max) {
@@ -93,5 +106,5 @@
     return { value: +s };
   }
 
-  globalThis.TripEngine = { HOLIDAYS, describe, toMs, toIso, findTrips, tripAround, isPlainWeekend, hasWeekdayHoliday, mainMonth, weatherScore, rankPlaces, budgetVerdict, parseWhole };
+  globalThis.TripEngine = { HOLIDAYS, describe, toMs, toIso, findTrips, tripAround, isPlainWeekend, hasWeekdayHoliday, mainMonth, weatherScore, rankPlaces, suits, pickPlaces, budgetVerdict, parseWhole };
 })();
